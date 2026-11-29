@@ -21,13 +21,13 @@ export const StudioManifesto: React.FC = () => {
 
       {/* The Giant Statement */}
       <div className="max-w-5xl space-y-4 sm:space-y-6">
-        <h2 className="font-['Space_Grotesk'] text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#0A0A0A] tracking-tight leading-[1.1] sm:leading-[1.05] uppercase break-words">
+        <h2 className="studio-display text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#0A0A0A] tracking-tight leading-[1.1] sm:leading-[1.05] uppercase break-words">
           I TURN <span className="bg-[#FFD84D] px-2 py-0.5 border-2 border-[#0A0A0A] shadow-[2px_2px_0px_#0A0A0A] sm:shadow-[3px_3px_0px_#0A0A0A] inline-block">COMPLICATED IDEAS</span> INTO INTERFACES PEOPLE CAN UNDERSTAND.
         </h2>
 
         <div className="grid md:grid-cols-12 gap-6 pt-2 sm:pt-4 items-start">
           <div className="md:col-span-8">
-            <p className="font-['Inter'] text-base sm:text-lg text-[#0A0A0A]/85 leading-relaxed">
+            <p className="studio-sans text-base sm:text-lg text-[#0A0A0A]/85 leading-relaxed">
               Software is not difficult because there is too much data. It is difficult because the critical insight is buried under thoughtless hierarchies. In this studio, every component is sculpted with physical weight, clear contrast, and deliberate tactile motion — transforming chaotic backend engineering into interfaces that feel immediately obvious.
             </p>
           </div>

@@ -11,26 +11,28 @@ import { CertificationsSection } from '@/components/CertificationsSection';
 import { PublicationsSection } from '@/components/PublicationsSection';
 import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
+import '@/portfolio.css';
 
 const Index = () => {
   useEffect(() => {
     document.title = 'Shanmukh Vutikuri - All You Need to Know';
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView({ behavior: 'instant' });
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col overflow-x-hidden">
-      {/* Floating Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 flex justify-center w-full">
+    <div className="portfolio-page min-h-screen bg-background text-foreground flex flex-col">
+      <a className="portfolio-skip" href="#main-content">Skip to content</a>
+      <header className="portfolio-header">
         <Navigation />
       </header>
 
-      {/* Main Content Sections */}
-      <main className="flex-1">
+      <main id="main-content" className="flex-1" tabIndex={-1}>
         <HeroSection />
-        <AboutSection />
-        <GrindingActivitySection />
         <ProjectsSection />
         <CaseStudiesSection />
+        <AboutSection />
+        <GrindingActivitySection />
         <SkillsSection />
         <CareerJourneySection />
         <CertificationsSection />

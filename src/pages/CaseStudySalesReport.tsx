@@ -191,11 +191,11 @@ const CaseStudySalesReport = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portfolio-detail min-h-screen bg-background">
 
       {/* Navigation Header */}
       <header className="sticky top-0 z-50 border-b-[0.5px] border-border/60 bg-background/95 backdrop-blur-md">
-        <div className="container mx-auto px-4 lg:px-8 h-12 flex items-center justify-between">
+        <div className="container mx-auto px-4 lg:px-8 h-16 flex items-center justify-between">
           <Link
             to="/#case-studies"
             className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
@@ -216,15 +216,15 @@ const CaseStudySalesReport = () => {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-5xl mx-auto text-center mb-12"
         >
-          <div className="flex items-center justify-center gap-3 mb-6 text-[9px] font-mono uppercase tracking-[0.25em] text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mb-6 text-[9px] font-mono uppercase tracking-[0.25em] text-muted-foreground">
             <span>People Analytics</span>
-            <span className="w-1 h-1 rounded-full bg-primary" />
+            <span className="hidden sm:block w-1 h-1 rounded-full bg-primary" />
             <span>HR Business Intelligence</span>
-            <span className="w-1 h-1 rounded-full bg-primary" />
+            <span className="hidden sm:block w-1 h-1 rounded-full bg-primary" />
             <span>Workforce Optimization</span>
           </div>
 
-          <h1 className="font-serif-display text-4xl md:text-6xl lg:text-7xl font-normal tracking-tight text-foreground leading-[1.05] mb-6">
+          <h1 className="portfolio-detail-title">
             HR Employee Retention &<br />Workforce Optimization
           </h1>
 
@@ -441,16 +441,16 @@ const CaseStudySalesReport = () => {
             Exits split almost perfectly down the middle between voluntary departures and involuntary actions. Meanwhile, departmental calculations exposed massive structural turnover in leadership and supportive offices.
           </p>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
             {/* Term Type */}
             <div className="border-[0.5px] border-border/80 bg-card/45 rounded-lg p-5">
               <h4 className="text-[9px] font-mono uppercase tracking-widest text-muted-foreground mb-4 font-semibold">Exit Classification Breakdown</h4>
               <div className="space-y-4">
                 {terminationTypes.map((t) => (
                   <div key={t.type} className="space-y-1">
-                    <div className="flex justify-between items-center text-xs">
-                      <span className="font-mono text-foreground font-semibold truncate max-w-[200px]">{t.type}</span>
-                      <span className="font-mono text-foreground font-bold">{t.pct} ({t.count})</span>
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-2 text-xs">
+                      <span className="font-mono text-foreground font-semibold">{t.type}</span>
+                      <span className="font-mono text-foreground font-bold whitespace-nowrap">{t.pct} ({t.count})</span>
                     </div>
                     <div className="h-2.5 bg-background/60 border-[0.5px] border-border/30 rounded-sm overflow-hidden">
                       <div className={cn('h-full rounded-sm', t.color)} style={{ width: t.pct }} />
@@ -468,14 +468,14 @@ const CaseStudySalesReport = () => {
               <h4 className="text-[9px] font-mono uppercase tracking-widest text-muted-foreground mb-4 font-semibold">Departmental Attrition Rates</h4>
               <div className="space-y-3">
                 {departmentTurnover.map((d) => (
-                  <div key={d.dept} className="flex justify-between items-center text-xs border-b-[0.5px] border-border/20 pb-1.5 last:border-0 last:pb-0">
+                  <div key={d.dept} className="flex flex-wrap justify-between items-baseline gap-x-3 gap-y-1 text-xs border-b-[0.5px] border-border/20 pb-1.5 last:border-0 last:pb-0">
                     <span className="font-serif-display font-medium text-foreground flex items-center gap-2">
-                      <span className={cn('w-2 h-2 rounded-full', d.color)} />
+                      <span className={cn('w-2 h-2 shrink-0 rounded-full', d.color)} />
                       {d.dept}
                     </span>
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                       <span className="text-primary font-mono font-bold">{d.rate}</span>
-                      <span className="text-[9px] text-muted-foreground font-mono uppercase shrink-0">{d.exits}</span>
+                      <span className="text-[9px] text-muted-foreground font-mono uppercase">{d.exits}</span>
                     </div>
                   </div>
                 ))}
@@ -549,10 +549,10 @@ const CaseStudySalesReport = () => {
               <h4 className="font-serif-display font-medium text-foreground text-sm mb-3">Pay Zone Turnover</h4>
               <div className="space-y-3">
                 {payZoneTurnover.map((z) => (
-                  <div key={z.zone} className="flex justify-between items-center border-b-[0.5px] border-border/20 pb-1.5 last:border-0 last:pb-0">
+                  <div key={z.zone} className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-baseline gap-2 border-b-[0.5px] border-border/20 pb-1.5 last:border-0 last:pb-0">
                     <span className="font-bold text-foreground">{z.zone}</span>
                     <span className="text-primary font-bold">{z.rate}</span>
-                    <span className="text-[8.5px] text-muted-foreground truncate max-w-[100px]">{z.desc}</span>
+                    <span className="text-[9px] text-muted-foreground text-right">{z.desc}</span>
                   </div>
                 ))}
               </div>
@@ -755,7 +755,7 @@ const CaseStudySalesReport = () => {
             The project implemented a robust, reproducible analytical framework constructed in Python utilizing a pipeline configured with pandas, numpy, and openpyxl, designed for rapid processing and data model cleanliness.
           </p>
 
-          <div className="grid md:grid-cols-2 gap-6 mb-8 text-xs font-mono">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 text-xs font-mono">
             <div className="border-[0.5px] border-border/80 bg-card/45 rounded-lg p-5">
               <span className="text-foreground font-semibold uppercase tracking-wider block mb-3 text-[10px]">Data Engineering & ETL Pipelines</span>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -773,7 +773,7 @@ const CaseStudySalesReport = () => {
             <div className="border-[0.5px] border-border/80 bg-card/45 rounded-lg p-5 flex flex-col justify-between">
               <div>
                 <span className="text-foreground font-semibold uppercase tracking-wider block mb-3 text-[10px]">Automated Manipulation & Visualization Helpers</span>
-                <div className="space-y-3 font-mono text-[9px] text-muted-foreground bg-background/50 p-4 rounded border-[0.5px] border-border/30">
+                <div className="space-y-3 font-mono text-[9px] text-muted-foreground bg-background/50 p-4 rounded border-[0.5px] border-border/30 [overflow-wrap:anywhere]">
                   <div className="space-y-1">
                     <span className="text-primary font-semibold">// Modular Category Plotter</span>
                     <div>def plot_turnover_by_category(df, col, threshold=10):</div>

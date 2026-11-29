@@ -24,7 +24,7 @@ export const StudioAbout: React.FC = () => {
               07 / THE HUMAN EQUATION
             </span>
           </div>
-          <h2 className="font-['Space_Grotesk'] text-4xl sm:text-6xl font-black text-[#0A0A0A] uppercase tracking-tight">
+          <h2 className="studio-display text-4xl sm:text-6xl font-black text-[#0A0A0A] uppercase tracking-tight">
             ABOUT SHANMUKH
           </h2>
         </div>
@@ -45,10 +45,10 @@ export const StudioAbout: React.FC = () => {
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#0A0A0A]/60 block">
             STATEMENT OF PURPOSE
           </span>
-          <h3 className="font-['Space_Grotesk'] text-2xl sm:text-4xl lg:text-5xl font-bold text-[#0A0A0A] tracking-tight leading-[1.1] break-words">
+          <h3 className="studio-display text-2xl sm:text-4xl lg:text-5xl font-bold text-[#0A0A0A] tracking-tight leading-[1.1] break-words">
             I work where design and technology stop behaving like separate disciplines.
           </h3>
-          <p className="font-['Inter'] text-base sm:text-lg text-[#0A0A0A]/85 leading-relaxed pt-2">
+          <p className="studio-sans text-base sm:text-lg text-[#0A0A0A]/85 leading-relaxed pt-2">
             Most digital products fail not from lack of features, but from lack of empathy for human perception. My foundation in engineering allows me to respect the reality of distributed systems, while my obsession with typography and interaction turns complex mechanics into clear, tactile software.
           </p>
         </div>
@@ -79,10 +79,10 @@ export const StudioAbout: React.FC = () => {
                   0{idx + 1}
                 </span>
               </div>
-              <h4 className="font-['Space_Grotesk'] text-xs font-bold text-[#0A0A0A] uppercase">
+              <h4 className="studio-display text-xs font-bold text-[#0A0A0A] uppercase">
                 {step.label}
               </h4>
-              <p className="font-['Inter'] text-[11px] text-[#0A0A0A]/80 leading-snug">
+              <p className="studio-sans text-[11px] text-[#0A0A0A]/80 leading-snug">
                 {step.desc}
               </p>
             </div>
@@ -116,10 +116,10 @@ export const StudioAbout: React.FC = () => {
             <span className="text-xs font-mono font-black px-2 py-0.5 bg-[#FFD84D] border border-[#0A0A0A] inline-block mb-1">
               TENET {t.num}
             </span>
-            <h4 className="font-['Space_Grotesk'] text-base sm:text-lg font-bold text-[#0A0A0A] uppercase">
+            <h4 className="studio-display text-base sm:text-lg font-bold text-[#0A0A0A] uppercase">
               {t.title}
             </h4>
-            <p className="font-['Inter'] text-xs sm:text-sm text-[#0A0A0A]/80 leading-relaxed">
+            <p className="studio-sans text-xs sm:text-sm text-[#0A0A0A]/80 leading-relaxed">
               {t.body}
             </p>
           </div>

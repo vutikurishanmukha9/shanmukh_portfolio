@@ -16,10 +16,10 @@ export const StudioFooter: React.FC = () => {
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#0A0A0A]/60 block">
             CALL TO COLLABORATION
           </span>
-          <h2 className="font-['Space_Grotesk'] text-3xl sm:text-5xl lg:text-7xl font-black text-[#0A0A0A] tracking-tighter uppercase leading-none break-words">
+          <h2 className="studio-display text-3xl sm:text-5xl lg:text-7xl font-black text-[#0A0A0A] tracking-tighter uppercase leading-none break-words">
             LET'S BUILD SOMETHING <span className="underline decoration-[#FFD84D] decoration-8">OBVIOUS.</span>
           </h2>
-          <p className="font-['Inter'] text-base sm:text-lg text-[#0A0A0A]/80 max-w-2xl">
+          <p className="studio-sans text-base sm:text-lg text-[#0A0A0A]/80 max-w-2xl">
             Available for product design leadership, design systems architecture, and high-impact design engineering contracts.
           </p>
         </div>
@@ -30,7 +30,7 @@ export const StudioFooter: React.FC = () => {
             <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-[#FFD84D] border border-[#0A0A0A] uppercase inline-block">
               TWO SIDES OF THE SAME MIND
             </span>
-            <h3 className="font-['Space_Grotesk'] text-xl sm:text-2xl font-black text-[#0A0A0A] uppercase">
+            <h3 className="studio-display text-xl sm:text-2xl font-black text-[#0A0A0A] uppercase">
               VISIT THE DEVELOPER PORTFOLIO
             </h3>
             <p className="text-xs font-mono text-[#0A0A0A]/70">
@@ -52,7 +52,7 @@ export const StudioFooter: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-6 border-t-2 border-[#0A0A0A]">
           {/* Col 1: Identity */}
           <div className="space-y-2">
-            <span className="font-['Space_Grotesk'] text-lg font-black tracking-tight block">
+            <span className="studio-display text-lg font-black tracking-tight block">
               SHANMUKH
             </span>
             <p className="text-xs font-mono text-[#0A0A0A]/70 leading-normal">

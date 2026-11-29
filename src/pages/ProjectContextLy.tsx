@@ -48,10 +48,10 @@ export default function ProjectContextLy() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portfolio-detail min-h-screen bg-background">
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-50 border-b-[0.5px] border-border/60 bg-background/95 backdrop-blur-md">
-        <div className="container mx-auto px-4 lg:px-8 h-12 flex items-center justify-between">
+        <div className="container mx-auto px-4 lg:px-8 h-16 flex items-center justify-between">
           <Link
             to="/#projects"
             className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
@@ -76,7 +76,7 @@ export default function ProjectContextLy() {
               <Terminal className="w-3.5 h-3.5" />
               Live on PyPI
             </div>
-            <h1 className="font-serif-display text-4xl md:text-6xl font-normal tracking-tight text-foreground mb-6">
+            <h1 className="portfolio-detail-title">
               Context-Ly CLI
             </h1>
             <p className="text-muted-foreground text-sm md:text-base leading-relaxed max-w-2xl mx-auto">

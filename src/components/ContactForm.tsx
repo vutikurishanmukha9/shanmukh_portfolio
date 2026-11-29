@@ -139,7 +139,7 @@ export const ContactForm = () => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="group/btn w-full h-11 rounded-full bg-primary hover:bg-primary-hover active:scale-[0.98] text-primary-foreground font-sans font-medium text-sm flex items-center justify-center gap-2.5 cursor-pointer transition-all mt-2 shadow-xs"
+        className="portfolio-button portfolio-button-primary contact-submit mt-2 disabled:opacity-70"
       >
         {isSubmitting ? (
           <>
@@ -149,9 +149,7 @@ export const ContactForm = () => {
         ) : (
           <>
             <span>Send Direct Message</span>
-            <span className="w-6 h-6 rounded-full bg-black/15 dark:bg-white/20 flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 shrink-0">
-              <Send className="h-3.5 w-3.5" />
-            </span>
+            <Send size={16} aria-hidden="true" />
           </>
         )}
       </button>

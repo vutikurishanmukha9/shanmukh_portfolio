@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
@@ -20,7 +20,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { SectionWrapper } from '@/components/ui/section-wrapper';
 import { cn } from '@/lib/utils';
-import { BorderBeam } from '@/components/magicui/border-beam';
 import { useSkillFilter } from '@/context/SkillFilterContext';
 import { ProjectBlueprintDrawer, type BlueprintProject } from '@/components/ui/ProjectBlueprintDrawer';
 import {
@@ -251,166 +250,67 @@ const renderProjectMockup = (title: string) => {
       return <HealthBotMockup />;
     case 'Touchless Keyboard':
       return <ComputerVisionMockup label="GESTURE MATRIX" />;
-    case 'Automated Attendance':
+    case 'Automated Attendance System':
       return <ComputerVisionMockup label="FACIAL RECOGNITION" />;
     case 'Employee Data Analysis':
       return <AnalyticsChartMockup />;
     default:
-      return <ContextLyMockup />;
+      return null;
   }
 };
 
 const ModernProjectCard: React.FC<{
   project: Project;
   featured?: boolean;
-  onInspectBlueprint?: (project: Project) => void;
+  onInspectBlueprint: (project: Project) => void;
 }> = ({ project, featured = false, onInspectBlueprint }) => {
-  const visual = categoryConfig[project.category];
-  const Icon = visual.icon;
+  const Icon = categoryConfig[project.category].icon;
   const primaryTech = project.tech.slice(0, featured ? 6 : 4);
 
   return (
-    <motion.div
-      variants={projectCardVariants}
-      className={cn(
-        'group p-1.5 rounded-[1.5rem] border border-border/80 bg-muted/20 shadow-xs hover:border-primary/40 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative',
-        featured && 'md:col-span-2 xl:col-span-3'
-      )}
-    >
-      {featured && (
-        <BorderBeam
-          size={100}
-          duration={12}
-          delay={0}
-          colorFrom="hsl(var(--primary))"
-          colorTo="#10b981"
-        />
-      )}
-      <div className="rounded-[1.375rem] border border-border/70 bg-card p-5 sm:p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] flex flex-col justify-between h-full relative z-10">
-        <div className={cn(featured ? 'grid grid-cols-1 md:grid-cols-12 gap-6 items-center' : 'space-y-4')}>
-          
-          {/* Visual Mockup Container */}
-          <div className={cn('w-full', featured ? 'md:col-span-6' : 'mb-3')}>
-            <div className="rounded-xl overflow-hidden border border-border/80 bg-muted/30">
-              {renderProjectMockup(project.title)}
-            </div>
-          </div>
-
-          {/* Content & Metadata */}
-          <div className={cn('flex flex-col justify-between flex-1', featured && 'md:col-span-6 space-y-3')}>
-            <div>
-              {/* Top Badges */}
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium border border-border bg-muted/60 text-foreground whitespace-nowrap shrink-0">
-                    <Icon className="w-3 h-3 text-muted-foreground shrink-0" />
-                    <span>{project.category}</span>
-                  </span>
-                  <span className="text-[11px] font-mono text-muted-foreground px-2 py-1 rounded-lg border border-border/60 bg-muted/30 whitespace-nowrap shrink-0">
-                    {project.focus}
-                  </span>
-                </div>
-
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20 whitespace-nowrap shrink-0">
-                  <CheckCircle2 className="w-3 h-3 shrink-0" />
-                  <span>{project.soloBuild}</span>
-                </span>
-              </div>
-
-              {/* Title & Description */}
-              <h3 className={cn('font-bold tracking-tight text-foreground', featured ? 'text-2xl sm:text-3xl' : 'text-xl')}>
-                {project.title}
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                {project.description}
-              </p>
-
-              {/* Impact Metric Box */}
-              <div className="mt-3.5 p-3 rounded-xl border border-border/70 bg-muted/20 text-xs font-mono">
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold block mb-0.5">
-                  ENGINEERING HIGHLIGHT
-                </span>
-                <p className="text-foreground font-medium leading-relaxed">
-                  {project.impact}
-                </p>
-              </div>
-            </div>
-
-            {/* Tech Stack & Action Toolbar */}
-            <div className="mt-4 pt-3.5 border-t border-border space-y-3">
-              {/* Tech Tags */}
-              <div className="flex flex-wrap gap-1.5">
-                {primaryTech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-0.5 rounded-md text-xs font-mono font-normal bg-muted/40 border border-border/50 text-muted-foreground hover:text-foreground hover:border-border transition-colors"
-                  >
-                    {tech}
-                  </span>
-                ))}
-                {project.tech.length > primaryTech.length && (
-                  <span className="px-2 py-0.5 rounded-lg text-xs font-medium text-muted-foreground border border-border/60 bg-card">
-                    +{project.tech.length - primaryTech.length}
-                  </span>
-                )}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => onInspectBlueprint?.(project)}
-                  className="group/btn h-8 rounded-full border border-border bg-muted/60 hover:bg-muted text-foreground pl-3 pr-1.5 text-xs font-medium inline-flex items-center gap-2 transition-all shadow-2xs"
-                >
-                  <span>Blueprint</span>
-                  <span className="w-5 h-5 rounded-full bg-background border border-border/80 flex items-center justify-center transition-transform duration-200 group-hover/btn:scale-105 shrink-0">
-                    <Network className="h-3 w-3 text-muted-foreground group-hover/btn:text-foreground" />
-                  </span>
-                </button>
-
-                {project.caseStudy && (
-                  <Link
-                    to={project.caseStudy}
-                    className="group/btn h-8 rounded-full bg-foreground text-background hover:opacity-90 pl-3.5 pr-1.5 text-xs font-medium inline-flex items-center gap-2 transition-all shadow-xs"
-                  >
-                    <span>Details</span>
-                    <span className="w-5 h-5 rounded-full bg-background/20 flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 shrink-0">
-                      <ArrowUpRight className="h-3 w-3" />
-                    </span>
-                  </Link>
-                )}
-
-                {project.demo && (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/btn h-8 rounded-full border border-border bg-card hover:bg-muted text-foreground pl-3 pr-1.5 text-xs font-medium inline-flex items-center gap-2 transition-all shadow-2xs"
-                  >
-                    <span>{project.demoLabel || 'Demo'}</span>
-                    <span className="w-5 h-5 rounded-full bg-muted border border-border/80 flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 shrink-0">
-                      <ArrowUpRight className="h-3 w-3 text-muted-foreground group-hover/btn:text-foreground" />
-                    </span>
-                  </a>
-                )}
-
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/btn h-8 rounded-full border border-border bg-card hover:bg-muted text-foreground pl-3 pr-1.5 text-xs font-medium inline-flex items-center gap-2 sm:ml-auto transition-all shadow-2xs"
-                >
-                  <span>Code</span>
-                  <span className="w-5 h-5 rounded-full bg-muted border border-border/80 flex items-center justify-center transition-transform duration-200 group-hover/btn:scale-105 shrink-0">
-                    <Github className="h-3 w-3 text-muted-foreground group-hover/btn:text-foreground" />
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
+    <motion.article variants={projectCardVariants} className={cn('work-card', featured && 'work-card-featured')}>
+      <div className="work-card-body">
+        <div className="work-card-meta">
+          <span><Icon size={15} aria-hidden="true" /> {project.category}</span>
+          <span>{project.focus}</span>
+        </div>
+        <h3>{project.title}</h3>
+        <p className="work-card-description">{project.description}</p>
+        <div className="work-card-impact">
+          <span>Engineering Highlight</span>
+          <p>{project.impact}</p>
+        </div>
+        <div className="work-tech" aria-label="Technologies">
+          {primaryTech.map((tech) => <span key={tech}>{tech}</span>)}
+          {project.tech.length > primaryTech.length && <span>+{project.tech.length - primaryTech.length}</span>}
+        </div>
+        <div className="work-card-actions">
+          <button className="portfolio-text-link" type="button" onClick={() => onInspectBlueprint(project)}>
+            Blueprint <Network size={15} aria-hidden="true" />
+          </button>
+          {project.caseStudy && (
+            <Link className="portfolio-text-link" to={project.caseStudy}>
+              Details <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          )}
+          {project.demo && (
+            <a className="portfolio-text-link" href={project.demo} target="_blank" rel="noopener noreferrer">
+              {project.demoLabel || 'Demo'} <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          )}
+          <a className="portfolio-text-link" href={project.github} target="_blank" rel="noopener noreferrer">
+            Code <Github size={15} aria-hidden="true" />
+          </a>
         </div>
       </div>
-    </motion.div>
+
+      <div className="work-card-media">
+        <div className="work-card-preview">{renderProjectMockup(project.title)}</div>
+        <span className="work-card-credit">
+          <CheckCircle2 size={14} aria-hidden="true" /> {project.soloBuild}
+        </span>
+      </div>
+    </motion.article>
   );
 };
 
@@ -495,7 +395,7 @@ const blueprintDataMap: Record<string, {
 export const ProjectsSection: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | 'All'>('All');
   const [viewMode, setViewMode] = useState<'bento' | 'matrix'>('bento');
-  const [showAllMobile, setShowAllMobile] = useState(false);
+  const [showArchive, setShowArchive] = useState(false);
   const [activeBlueprintProject, setActiveBlueprintProject] = useState<BlueprintProject | null>(null);
   const { selectedSkill, setSelectedSkill } = useSkillFilter();
 
@@ -546,9 +446,9 @@ export const ProjectsSection: React.FC = () => {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border bg-muted/60 text-xs font-mono font-medium text-foreground mb-4 shadow-2xs"
+            className="portfolio-label portfolio-section-label"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+
             <span>PRODUCTION CODEBASE</span>
           </motion.div>
 
@@ -577,7 +477,7 @@ export const ProjectsSection: React.FC = () => {
         <div className="mb-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
           
           {/* Category Tabs with Counts (Smooth Sliding Pill Physics) */}
-          <div className="flex items-center gap-1 p-1 bg-card border border-border/80 rounded-xl overflow-x-auto no-scrollbar touch-pan-x max-w-full">
+          <div className="work-filters" role="group" aria-label="Project categories">
             {categories.map((cat) => {
               const count = cat === 'All' ? projects.length : projects.filter((p) => p.category === cat).length;
               const isSelected = selectedCategory === cat;
@@ -587,23 +487,18 @@ export const ProjectsSection: React.FC = () => {
                   type="button"
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
+                  aria-pressed={isSelected}
+                  disabled={count === 0}
                   className={cn(
-                    'relative px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer',
+                    'relative min-h-10 px-3 py-1.5 rounded text-sm font-medium transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-default disabled:opacity-60',
                     isSelected
-                      ? 'text-primary font-semibold'
+                      ? 'bg-primary text-primary-foreground font-semibold'
                       : 'text-muted-foreground hover:text-foreground hover:bg-muted/40'
                   )}
                 >
-                  {isSelected && (
-                    <motion.div
-                      layoutId="active-project-filter"
-                      className="absolute inset-0 bg-primary/20 border border-primary/45 rounded-lg shadow-[0_0_12px_rgba(249,115,22,0.25)] z-0 pointer-events-none"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.5 }}
-                    />
-                  )}
                   <span className="relative z-10 flex items-center gap-2">
                     <span>{cat}</span>
-                    <span className={cn('text-[10px] px-1.5 py-0.2 rounded font-mono', isSelected ? 'bg-primary/25 text-primary font-bold' : 'bg-muted text-muted-foreground')}>
+                    <span className={cn('text-[10px] px-1.5 py-0.2 rounded font-mono', isSelected ? 'font-bold' : 'bg-muted text-muted-foreground')}>
                       {count}
                     </span>
                   </span>
@@ -613,30 +508,30 @@ export const ProjectsSection: React.FC = () => {
           </div>
 
           {/* View Mode Toggle: Bento vs Matrix */}
-          <div className="flex items-center gap-1 p-1 bg-card border border-border rounded-xl self-end sm:self-center shrink-0">
+          <div className="work-view-toggle" role="group" aria-label="Project layout">
             <button
               type="button"
-              onClick={() => setViewMode('bento')}
+              onClick={() => setViewMode('bento')} aria-pressed={viewMode === 'bento'}
               className={cn(
-                'px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer',
+                'min-h-10 px-3 py-1.5 rounded text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer',
                 viewMode === 'bento' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
               )}
               title="Bento Grid View"
             >
               <LayoutGrid className="w-3.5 h-3.5" />
-              <span className="text-xs hidden md:inline">Bento</span>
+              <span className="text-sm">Bento</span>
             </button>
             <button
               type="button"
-              onClick={() => setViewMode('matrix')}
+              onClick={() => setViewMode('matrix')} aria-pressed={viewMode === 'matrix'}
               className={cn(
-                'px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer',
+                'min-h-10 px-3 py-1.5 rounded text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer',
                 viewMode === 'matrix' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
               )}
               title="Engineering Matrix Table"
             >
               <ListFilter className="w-3.5 h-3.5" />
-              <span className="text-xs hidden md:inline">Matrix</span>
+              <span className="text-sm">Matrix</span>
             </button>
           </div>
         </div>
@@ -664,7 +559,7 @@ export const ProjectsSection: React.FC = () => {
                 variants={projectListVariants}
                 initial="hidden"
                 animate="show"
-                className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
+                className="work-grid"
               >
                 {heroProject && (
                   <ModernProjectCard
@@ -675,7 +570,7 @@ export const ProjectsSection: React.FC = () => {
                 )}
 
                 <AnimatePresence mode="popLayout">
-                  {(selectedCategory === 'All' && !selectedSkill && !showAllMobile
+                  {(selectedCategory === 'All' && !selectedSkill && !showArchive
                     ? standardProjects.slice(0, 3)
                     : standardProjects
                   ).map((project) => (
@@ -688,21 +583,21 @@ export const ProjectsSection: React.FC = () => {
                 </AnimatePresence>
               </motion.div>
 
-              {/* Mobile Expansion Toggle (Only when All category is active on small screens) */}
+              {/* Project archive disclosure */}
               {selectedCategory === 'All' && !selectedSkill && standardProjects.length > 3 && (
-                <div className="md:hidden pt-2 flex justify-center">
+                <div className="pt-2 flex justify-start">
                   <button
                     type="button"
-                    onClick={() => setShowAllMobile(!showAllMobile)}
-                    className="group/btn inline-flex items-center gap-2 pl-4 pr-2 py-2.5 rounded-full border border-border bg-card text-xs font-medium text-foreground hover:bg-muted transition-all shadow-xs cursor-pointer w-full justify-between"
+                    onClick={() => setShowArchive(!showArchive)}
+                    className="portfolio-button work-archive-button" aria-expanded={showArchive}
                   >
                     <span>
-                      {showAllMobile
+                      {showArchive
                         ? 'Collapse Project Archive'
                         : `Show All ${projects.length} Engineering Builds (${standardProjects.length - 3} more)`}
                     </span>
                     <span className="w-6 h-6 rounded-full bg-muted border border-border/80 flex items-center justify-center transition-transform duration-200 group-hover/btn:scale-105 shrink-0">
-                      <ArrowUpRight className={cn("w-3 h-3 text-muted-foreground group-hover/btn:text-foreground transition-transform duration-200", showAllMobile ? "rotate-[-90deg]" : "rotate-90")} />
+                      <ArrowUpRight className={cn("w-3 h-3 text-muted-foreground group-hover/btn:text-foreground transition-transform duration-200", showArchive ? "rotate-[-90deg]" : "rotate-90")} />
                     </span>
                   </button>
                 </div>

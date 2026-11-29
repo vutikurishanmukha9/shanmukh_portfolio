@@ -1,21 +1,22 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { SkillFilterProvider } from "@/context/SkillFilterContext";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { ViewportEdgeFade } from "@/components/ViewportEdgeFade";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import Index from "./pages/Index";
-import ProductDesigner from "./pages/ProductDesigner";
-import NotFound from "./pages/NotFound";
-import CaseStudyUnicorn from "./pages/CaseStudyUnicorn";
-import CaseStudyAdidas from "./pages/CaseStudyAdidas";
-import CaseStudySalesReport from "./pages/CaseStudySalesReport";
-import ProjectContextLy from "./pages/ProjectContextLy";
+
+const ProductDesigner = lazy(() => import("./pages/ProductDesigner"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const CaseStudyUnicorn = lazy(() => import("./pages/CaseStudyUnicorn"));
+const CaseStudyAdidas = lazy(() => import("./pages/CaseStudyAdidas"));
+const CaseStudySalesReport = lazy(() => import("./pages/CaseStudySalesReport"));
+const ProjectContextLy = lazy(() => import("./pages/ProjectContextLy"));
 
 const queryClient = new QueryClient();
 
@@ -32,7 +33,6 @@ const LayoutWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         }}
       />
       <ScrollProgress />
-      <ViewportEdgeFade />
       <Toaster />
       {children}
     </>
@@ -47,19 +47,23 @@ const App = () => (
           <TooltipProvider>
             <BrowserRouter>
               <ErrorBoundary>
-                <LayoutWrapper>
-                  <Routes>
-                    <Route path="/" element={<Index />} />
-                    <Route path="/design" element={<ProductDesigner />} />
-                    <Route path="/product-design" element={<ProductDesigner />} />
-                    <Route path="/case-study/unicorn" element={<CaseStudyUnicorn />} />
-                    <Route path="/case-study/adidas" element={<CaseStudyAdidas />} />
-                    <Route path="/case-study/sales" element={<CaseStudySalesReport />} />
-                    <Route path="/case-study/sales-report" element={<CaseStudySalesReport />} />
-                    <Route path="/project/contextly" element={<ProjectContextLy />} />
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </LayoutWrapper>
+                <MotionConfig reducedMotion="user">
+                  <LayoutWrapper>
+                    <Suspense fallback={<p className="mx-auto py-12 text-muted-foreground" role="status">Loading page…</p>}>
+                      <Routes>
+                        <Route path="/" element={<Index />} />
+                        <Route path="/design" element={<ProductDesigner />} />
+                        <Route path="/product-design" element={<ProductDesigner />} />
+                        <Route path="/case-study/unicorn" element={<CaseStudyUnicorn />} />
+                        <Route path="/case-study/adidas" element={<CaseStudyAdidas />} />
+                        <Route path="/case-study/sales" element={<CaseStudySalesReport />} />
+                        <Route path="/case-study/sales-report" element={<CaseStudySalesReport />} />
+                        <Route path="/project/contextly" element={<ProjectContextLy />} />
+                        <Route path="*" element={<NotFound />} />
+                      </Routes>
+                    </Suspense>
+                  </LayoutWrapper>
+                </MotionConfig>
               </ErrorBoundary>
             </BrowserRouter>
           </TooltipProvider>

@@ -7,13 +7,12 @@ import 'react-tooltip/dist/react-tooltip.css';
 import { SectionWrapper } from '@/components/ui/section-wrapper';
 import { NumberTicker } from '@/components/magicui/number-ticker';
 import { BlurFade } from '@/components/magicui/blur-fade';
-import { GridPattern } from '@/components/magicui/grid-pattern';
 
 const GITHUB_USERNAME = 'vutikurishanmukha9';
 
 const calendarTheme = {
-  light: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'],
-  dark: ['#18181b', '#0e4429', '#006d32', '#26a641', '#39d353'],
+  light: ['#e4e8db', '#c9d7b5', '#9fb681', '#719450', '#415f2b'],
+  dark: ['#282e24', '#3c5131', '#577342', '#86a361', '#bfd68f'],
 };
 
 export const GrindingActivitySection = () => {
@@ -21,29 +20,14 @@ export const GrindingActivitySection = () => {
 
   return (
     <SectionWrapper id="activity" className="py-20 sm:py-28 md:py-32 bg-muted/10 border-t border-border relative overflow-hidden">
-      {/* Background Architectural Grid Pattern */}
-      <GridPattern
-        width={40}
-        height={40}
-        x={-1}
-        y={-1}
-        strokeDasharray="2 4"
-        squares={[
-          [2, 2],
-          [5, 4],
-          [8, 1],
-          [12, 3],
-        ]}
-        className="opacity-25 [mask-image:radial-gradient(ellipse_at_center,white_20%,transparent_75%)]"
-      />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl relative z-10">
         
         {/* Section Header */}
         <BlurFade delay={0.05} inView>
           <div className="max-w-2xl mb-8 sm:mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border bg-card text-xs font-mono font-medium text-foreground mb-4 shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+            <div className="portfolio-label portfolio-section-label">
+
               <span>OPEN SOURCE ARCHITECTURE</span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground font-display leading-[1.12]">
@@ -57,8 +41,8 @@ export const GrindingActivitySection = () => {
 
         {/* GitHub Calendar Card (Double-Bezel Hardware Architecture) */}
         <BlurFade delay={0.15} inView>
-          <div className="p-1.5 rounded-[1.5rem] border border-border/80 bg-muted/20 shadow-xs hover:border-primary/40 transition-all duration-200">
-            <div className="rounded-[1.375rem] border border-border/70 bg-card p-6 sm:p-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]">
+          <div className="rounded-lg hover:border-primary/40 transition-all duration-200">
+            <div className="rounded-md border border-border/70 bg-card p-6 sm:p-8 ">
               {/* Card Header */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 pb-4 border-b border-border gap-4">
                 <div className="flex items-center gap-3">
@@ -68,8 +52,8 @@ export const GrindingActivitySection = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="text-base font-bold text-foreground">GitHub Contributions</h3>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                         Live Feed
                       </span>
                     </div>
@@ -105,7 +89,7 @@ export const GrindingActivitySection = () => {
                   <div className="text-[11px] sm:text-xs font-mono text-muted-foreground mt-1">Open Repositories</div>
                 </div>
                 <div className="p-3.5 rounded-xl border border-border/70 bg-muted/20 text-center">
-                  <div className="text-lg sm:text-2xl font-bold font-display text-emerald-600 dark:text-emerald-400">Continuous</div>
+                  <div className="text-lg sm:text-2xl font-bold font-display text-primary">Continuous</div>
                   <div className="text-[11px] sm:text-xs font-mono text-muted-foreground mt-1">Commit Cadence</div>
                 </div>
               </div>

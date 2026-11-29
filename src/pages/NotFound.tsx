@@ -12,25 +12,25 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col justify-between p-6 md:p-12 relative overflow-hidden select-none">
+    <div className="min-h-dvh bg-background flex flex-col justify-between p-6 md:p-12">
       
       {/* Editorial top line */}
-      <header className="w-full flex justify-between items-center text-[10px] font-mono tracking-widest text-muted-foreground uppercase border-b-[0.5px] border-border pb-4">
+      <header className="w-full flex flex-wrap gap-2 justify-between items-center text-[10px] font-mono tracking-widest text-muted-foreground uppercase border-b-[0.5px] border-border pb-4">
         <span>Vutikuri Shanmukha</span>
         <span>Error 404</span>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center justify-center text-center max-w-xl mx-auto my-12">
+      <main className="w-full flex-1 flex flex-col items-center justify-center text-center max-w-xl mx-auto my-12">
         <div className="mb-6 inline-flex p-3 rounded-full border-[0.5px] border-border bg-card">
           <HelpCircle className="h-6 w-6 text-primary" />
         </div>
 
-        <h1 className="font-serif-display text-5xl md:text-6xl font-normal tracking-tight text-foreground mb-4">
+        <h1 className="font-serif-display text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-foreground mb-4">
           Page Not Found
         </h1>
 
-        <p className="text-sm font-technical-mono mb-4 text-primary font-semibold">
+        <p className="max-w-full [overflow-wrap:anywhere] text-sm font-technical-mono mb-4 text-primary font-semibold">
           Requested Path: {location.pathname}
         </p>
 

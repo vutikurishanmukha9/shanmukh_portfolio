@@ -90,7 +90,7 @@ export const ProjectMatrixView: React.FC<ProjectMatrixViewProps> = ({
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Filter by title, stack, or keywords..."
             aria-label="Filter matrix projects"
-            className="w-full h-9 pl-9 pr-8 rounded-xl border border-border bg-background text-xs font-sans placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary text-foreground transition-colors"
+            className="work-matrix-search w-full h-9 pl-9 pr-8 rounded-xl border border-border bg-background text-xs font-sans placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary text-foreground transition-colors"
           />
           {searchTerm && (
             <button
@@ -136,17 +136,20 @@ export const ProjectMatrixView: React.FC<ProjectMatrixViewProps> = ({
       </div>
 
       {/* Engineering Table Matrix */}
-      <div className="relative w-full rounded-2xl border border-border bg-card shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[1020px]">
+      <div className="work-matrix rounded-2xl border border-border bg-card shadow-xs">
+        <p className="work-matrix-hint px-4 py-2 text-xs text-muted-foreground border-b border-border">
+          Scroll horizontally to see all columns and project actions.
+        </p>
+        <div className="overflow-x-auto rounded-2xl" role="region" aria-label="Project comparison table" tabIndex={0}>
+          <table className="w-full text-left border-collapse min-w-[52rem]">
             <thead>
               <tr className="border-b border-border bg-muted/40 text-[11px] uppercase tracking-wider text-muted-foreground font-mono">
-                <th className="py-3.5 px-4 font-semibold w-[240px]">Project Architecture</th>
-                <th className="py-3.5 px-3 font-semibold w-[150px]">Domain</th>
-                <th className="py-3.5 px-3 font-semibold w-[220px]">Primary Stack</th>
-                <th className="py-3.5 px-3 font-semibold w-[170px]">Core Metric</th>
-                <th className="py-3.5 px-3 font-semibold w-[160px]">Verification</th>
-                <th className="py-3.5 px-4 font-semibold text-right w-[180px]">Actions</th>
+                <th scope="col" className="py-3.5 px-4 font-semibold w-[19%]">Project Architecture</th>
+                <th scope="col" className="py-3.5 px-3 font-semibold w-[12%]">Domain</th>
+                <th scope="col" className="py-3.5 px-3 font-semibold w-[17%]">Primary Stack</th>
+                <th scope="col" className="py-3.5 px-3 font-semibold w-[18%]">Core Metric</th>
+                <th scope="col" className="py-3.5 px-3 font-semibold w-[17%]">Verification</th>
+                <th scope="col" className="py-3.5 px-4 font-semibold text-right w-[17%]">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border/70 text-foreground">
@@ -167,26 +170,26 @@ export const ProjectMatrixView: React.FC<ProjectMatrixViewProps> = ({
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2">
                           <span className="size-2 rounded-full bg-primary shrink-0" />
-                          <span className="font-head font-bold text-sm text-foreground tracking-tight whitespace-nowrap">
+                          <span className="font-head font-bold text-sm text-foreground tracking-tight">
                             {project.title}
                           </span>
                         </div>
-                        <span className="text-xs text-muted-foreground font-sans block mt-0.5 pl-4 truncate max-w-[200px]">
+                        <span className="text-xs text-muted-foreground font-sans block mt-0.5 pl-4">
                           {project.focus}
                         </span>
                       </td>
 
                       {/* Domain Badge */}
                       <td className="py-3 px-3">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium border border-border bg-muted/40 text-foreground whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium border border-border bg-muted/40 text-foreground">
                           <CategoryIcon className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
                           <span>{project.category}</span>
                         </span>
                       </td>
 
-                      {/* Tech Stack Pills (Strictly Single Row) */}
+                      {/* Tech Stack */}
                       <td className="py-3 px-3">
-                        <div className="flex items-center gap-1.5 whitespace-nowrap">
+                        <div className="flex flex-wrap items-center gap-1.5">
                           {project.tech.slice(0, 3).map((t) => (
                             <span
                               key={t}
@@ -204,16 +207,16 @@ export const ProjectMatrixView: React.FC<ProjectMatrixViewProps> = ({
                       </td>
 
                       {/* Core Metric Specimen */}
-                      <td className="py-3 px-3 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-muted/50 border border-border text-foreground whitespace-nowrap">
+                      <td className="py-3 px-3">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-muted/50 border border-border text-foreground">
                           <Activity className="w-3 h-3 text-primary shrink-0" />
                           <span>{project.metrics[0]}</span>
                         </span>
                       </td>
 
                       {/* Scope & Verification Badge */}
-                      <td className="py-3 px-3 whitespace-nowrap">
-                        <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 whitespace-nowrap">
+                      <td className="py-3 px-3">
+                        <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                           <span>{project.soloBuild}</span>
                         </div>
@@ -221,7 +224,7 @@ export const ProjectMatrixView: React.FC<ProjectMatrixViewProps> = ({
 
                       {/* Unified Action Buttons */}
                       <td className="py-3 px-4 text-right whitespace-nowrap">
-                        <div className="flex items-center justify-end gap-1.5">
+                        <div className="work-matrix-actions flex flex-wrap items-center justify-end gap-1.5">
                           {/* Blueprint Trigger */}
                           <button
                             type="button"

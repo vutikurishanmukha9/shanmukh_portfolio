@@ -82,10 +82,10 @@ export const StudioFloatingArtifact: React.FC = () => {
               <span className="text-[10px] font-mono uppercase text-[#0A0A0A]/60 tracking-wider">
                 SIGNATURE SPECIMEN
               </span>
-              <h3 className="font-['Space_Grotesk'] text-2xl font-bold tracking-tight text-[#0A0A0A] leading-tight">
+              <h3 className="studio-display text-2xl font-bold tracking-tight text-[#0A0A0A] leading-tight">
                 SHANMUKH
               </h3>
-              <p className="text-xs font-['Inter'] text-[#0A0A0A]/80 leading-relaxed">
+              <p className="text-xs studio-sans text-[#0A0A0A]/80 leading-relaxed">
                 Physical interaction model bridging tactile brutalism with digital product clarity.
               </p>
             </div>

@@ -28,7 +28,7 @@ export const ScrollProgress: React.FC = () => {
   return (
     <>
       {/* Subtle Top Reading Progress Line */}
-      <div className="fixed top-0 left-0 right-0 h-[2px] z-[100] pointer-events-none bg-border/40">
+      <div className="fixed top-0 left-0 right-0 h-[2px] z-[100] pointer-events-none bg-border/40" data-reading-progress>
         <motion.div
           className="h-full bg-primary"
           style={{ width: `${scrollPercent}%` }}
@@ -40,6 +40,7 @@ export const ScrollProgress: React.FC = () => {
       <AnimatePresence>
         {isVisible && (
           <motion.div
+            data-scroll-to-top
             initial={{ opacity: 0, y: 15, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 15, scale: 0.95 }}

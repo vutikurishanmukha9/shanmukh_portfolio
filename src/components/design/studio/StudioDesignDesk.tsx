@@ -1,6 +1,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import {
+  Download,
   Move,
   RotateCcw,
   Pencil,
@@ -37,7 +38,7 @@ export const StudioDesignDesk: React.FC = () => {
   // Drawing & Pencil Tool States
   const [activeTool, setActiveTool] = useState<'PENCIL' | 'MOVE'>('PENCIL');
   const [pencilColor, setPencilColor] = useState<string>('#FF6B57'); // Coral Redline pencil by default
-  const [pencilWidth, setPencilWidth] = useState<number>(3);
+  const [pencilWidth, setPencilWidth] = useState<number>(4);
   const [strokeCount, setStrokeCount] = useState<number>(0);
   const [isPencilVisible, setIsPencilVisible] = useState<boolean>(false);
 
@@ -324,44 +325,30 @@ export const StudioDesignDesk: React.FC = () => {
     handleClear();
   };
 
+  function downloadSketch() {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const link = document.createElement('a');
+    link.href = canvas.toDataURL('image/png');
+    link.download = 'studio-sketch.png';
+    link.click();
+  }
+
   return (
-    <section id="studio-desk" className="relative px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-6 sm:py-10 select-none">
-      
-      {/* Section Header */}
-      <div className="flex flex-wrap items-end justify-between border-b-3 border-[#0A0A0A] pb-4 mb-6 sm:mb-8 gap-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 bg-[#FFD84D] border border-[#0A0A0A]" />
-            <span className="font-mono text-xs font-bold tracking-widest uppercase text-[#0A0A0A]">
-              06 / THE SIGNATURE INTERACTION
-            </span>
-          </div>
-          <h2 className="font-['Space_Grotesk'] text-4xl sm:text-6xl font-black text-[#0A0A0A] uppercase tracking-tight">
-            THE DESIGN DESK
-          </h2>
-        </div>
-
-        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FFFFFF] border-2 border-[#0A0A0A] text-xs font-mono font-bold uppercase shadow-[2px_2px_0px_#0A0A0A]">
-            <span className="w-2 h-2 rounded-full bg-[#63D6A0] animate-pulse" />
-            <span>FREEHAND DRAFTING LIVE</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={resetDesk}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FFFFFF] hover:bg-[#D7DBDF] border-2 border-[#0A0A0A] text-xs font-mono font-bold uppercase shadow-[2px_2px_0px_#0A0A0A] transition-all cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>RESET DESK</span>
-          </button>
-        </div>
+    <div className="ds-desk">
+      <div className="ds-desk-actions">
+        <button className="ds-text-link" type="button" onClick={resetDesk}>
+          <RotateCcw size={17} aria-hidden="true" /> Reset desk
+        </button>
+        <button className="ds-text-link" type="button" onClick={downloadSketch} disabled={strokeCount === 0}>
+          <Download size={17} aria-hidden="true" /> Download strokes as PNG
+        </button>
       </div>
 
       {/* The Physical Virtual Desk Canvas */}
       <div
         ref={deskContainerRef}
-        className="relative w-full min-h-[480px] sm:min-h-[540px] bg-[#FFFFFF] border-3 border-[#0A0A0A] shadow-[4px_4px_0px_#0A0A0A] sm:shadow-[8px_8px_0px_#0A0A0A] p-4 sm:p-8 overflow-hidden flex flex-col justify-between"
+        className="ds-desk-board relative w-full min-h-[480px] sm:min-h-[540px] p-4 sm:p-8 overflow-hidden flex flex-col justify-between"
       >
         
         {/* Visual Cutting Mat Grid Overlay (Toggled by GRID Artifact) */}
@@ -383,6 +370,7 @@ export const StudioDesignDesk: React.FC = () => {
           <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
             <button
               type="button"
+              aria-pressed={activeTool === 'PENCIL'}
               onClick={() => setActiveTool('PENCIL')}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs font-bold uppercase border-2 transition-all cursor-pointer ${
                 activeTool === 'PENCIL'
@@ -391,11 +379,12 @@ export const StudioDesignDesk: React.FC = () => {
               }`}
             >
               <Pencil className="w-3.5 h-3.5" />
-              <span>PENCIL [DRAW]</span>
+              <span>Draw</span>
             </button>
 
             <button
               type="button"
+              aria-pressed={activeTool === 'MOVE'}
               onClick={() => setActiveTool('MOVE')}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs font-bold uppercase border-2 transition-all cursor-pointer ${
                 activeTool === 'MOVE'
@@ -404,7 +393,7 @@ export const StudioDesignDesk: React.FC = () => {
               }`}
             >
               <Move className="w-3.5 h-3.5" />
-              <span>MOVE OBJECTS</span>
+              <span>Move cards</span>
             </button>
           </div>
 
@@ -423,8 +412,10 @@ export const StudioDesignDesk: React.FC = () => {
                     key={c.color}
                     type="button"
                     title={c.name}
+                    aria-label={c.name}
+                    aria-pressed={pencilColor === c.color}
                     onClick={() => setPencilColor(c.color)}
-                    className={`w-5 h-5 border-2 transition-transform cursor-pointer ${
+                    className={`ds-desk-ink border-2 transition-transform cursor-pointer ${
                       pencilColor === c.color ? 'scale-125 border-[#0A0A0A] shadow-[1px_1px_0px_#0A0A0A]' : 'border-[#0A0A0A]/40'
                     }`}
                     style={{ backgroundColor: c.color }}
@@ -440,6 +431,8 @@ export const StudioDesignDesk: React.FC = () => {
                   <button
                     key={w}
                     type="button"
+                    aria-label={`Stroke width ${w} pixels`}
+                    aria-pressed={pencilWidth === w}
                     onClick={() => setPencilWidth(w)}
                     className={`px-1.5 py-0.5 text-[9px] font-mono font-bold border cursor-pointer ${
                       pencilWidth === w ? 'bg-[#0A0A0A] text-[#E3E6E8] border-[#0A0A0A]' : 'bg-[#FFFFFF] text-[#0A0A0A] border-[#0A0A0A]/30'
@@ -482,6 +475,7 @@ export const StudioDesignDesk: React.FC = () => {
         {/* Real-time Freehand Drawing Canvas - Fixed High-Res Coordinate Buffer (Never clears on re-render) */}
         <canvas
           ref={canvasRef}
+          aria-label="Freehand drawing canvas"
           width={1920}
           height={1080}
           onPointerDown={handlePointerDown}
@@ -549,7 +543,7 @@ export const StudioDesignDesk: React.FC = () => {
         {/* Desk Centerpiece Typography Target - 100% visible and unblocked */}
         <div className="relative z-10 my-auto py-10 sm:py-16 text-center pointer-events-none select-none">
           <h3
-            className={`font-['Space_Grotesk'] text-3xl sm:text-5xl lg:text-7xl font-black uppercase tracking-tight transition-all duration-200 break-words ${
+            className={`studio-display text-3xl sm:text-5xl lg:text-7xl font-black uppercase tracking-tight transition-all duration-200 break-words ${
               deskTypeVariant === 'OUTLINE'
                 ? 'text-transparent [-webkit-text-stroke:2.5px_#0A0A0A]'
                 : deskTypeVariant === 'MONO'
@@ -589,7 +583,7 @@ export const StudioDesignDesk: React.FC = () => {
                   [{art.tag}]
                 </span>
               </div>
-              <span className="font-['Space_Grotesk'] font-bold text-[11px] sm:text-xs text-[#0A0A0A] uppercase block leading-tight">
+              <span className="studio-display font-bold text-[11px] sm:text-xs text-[#0A0A0A] uppercase block leading-tight">
                 {art.title}
               </span>
               <span className="text-[8px] font-mono text-[#0A0A0A]/60 block pt-0.5">
@@ -602,20 +596,20 @@ export const StudioDesignDesk: React.FC = () => {
         {/* Bottom Ruler & Status Strip */}
         <div className="relative z-30 border-t-2 border-[#0A0A0A] pt-3 flex flex-wrap items-center justify-between text-[10px] font-mono text-[#0A0A0A]/70 gap-2 bg-[#FFFFFF]/80 backdrop-blur-xs px-1">
           <div className="flex items-center gap-3">
-            <span className="font-bold text-[#0A0A0A]">SCALE 1:1 · DRAFTING CANVAS</span>
+            <span className="font-bold text-[#0A0A0A]">Drawing area</span>
             <span className="hidden sm:inline">|</span>
-            <span className="hidden sm:inline">STROKES: {strokeCount}</span>
+            <span role="status">{strokeCount} {strokeCount === 1 ? 'stroke' : 'strokes'}</span>
           </div>
           <div className="flex items-center gap-2">
             <span>
               {activeTool === 'PENCIL'
-                ? '✏️ CLICK & DRAG ANYWHERE ON THE CANVAS TO WRITE OR DRAW'
-                : '✋ CLICK & DRAG ARTIFACTS TO MOVE AROUND THE WORKBENCH'}
+                ? 'Drag on the canvas to draw.'
+                : 'Drag a reference card to reposition it.'}
             </span>
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 
