@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, FileText, Menu, X } from 'lucide-react';
-import { ResumeModal } from '@/components/ResumeModal';
+import { Link } from 'react-router-dom';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { resumePath } from '@/lib/profile';
 
 const navItems = [
   { label: 'Projects', href: '#projects' },
   { label: 'About', href: '#about' },
-  { label: 'Architecture & Stack', href: '#skills' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Journey', href: '#career' },
   { label: 'Credentials', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
@@ -28,7 +29,6 @@ const sectionLinks: Record<string, string> = {
 export const Navigation = () => {
   const [activeHash, setActiveHash] = useState('#home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const links = useRef<HTMLDivElement>(null);
 
@@ -61,11 +61,6 @@ export const Navigation = () => {
     if (isMenuOpen) links.current?.querySelector('a')?.focus({ preventScroll: true });
   }, [isMenuOpen]);
 
-  function openResume() {
-    setIsResumeOpen(true);
-    setIsMenuOpen(false);
-  }
-
   return (
     <nav
       className="portfolio-nav portfolio-container"
@@ -83,6 +78,7 @@ export const Navigation = () => {
       </a>
 
       <div id="portfolio-navigation" className="portfolio-nav-links" data-open={isMenuOpen} ref={links}>
+        <Link to="/design" onClick={() => setIsMenuOpen(false)}>Design Studio</Link>
         {navItems.map(({ label, href }) => (
           <a
             key={href}
@@ -99,10 +95,10 @@ export const Navigation = () => {
 
       <div className="portfolio-nav-actions">
         <ThemeToggle />
-        <button className="portfolio-nav-resume" type="button" onClick={openResume} aria-label="Resume">
-          <span className="portfolio-resume-label">Resume <ArrowUpRight size={15} aria-hidden="true" /></span>
+        <a className="portfolio-nav-resume" href={resumePath} download aria-label="Download résumé PDF">
+          <span className="portfolio-resume-label">Résumé <ArrowUpRight size={15} aria-hidden="true" /></span>
           <FileText className="portfolio-resume-icon" size={19} aria-hidden="true" />
-        </button>
+        </a>
         <button
           className="portfolio-menu-toggle"
           type="button"
@@ -116,7 +112,6 @@ export const Navigation = () => {
         </button>
       </div>
 
-      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
     </nav>
   );
 };

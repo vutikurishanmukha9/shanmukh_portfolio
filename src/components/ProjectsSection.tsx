@@ -7,11 +7,17 @@ import {
   Brain,
   CheckCircle2,
   Cloud,
+  Columns3,
   Eye,
+  FileText,
+  FolderSearch,
   Github,
   Globe,
+  History,
   Layers3,
+  Monitor,
   Network,
+  PieChart,
   X,
   LayoutGrid,
   ListFilter,
@@ -20,23 +26,20 @@ import {
 import { Button } from '@/components/ui/button';
 import { SectionWrapper } from '@/components/ui/section-wrapper';
 import { cn } from '@/lib/utils';
+import { atsShowcase, contextlyShowcase, filmShowcase, getReportShowcase, heartOutShowcase, projectCardAnchor } from '@/lib/projectShowcase';
 import { useSkillFilter } from '@/context/SkillFilterContext';
 import { ProjectBlueprintDrawer, type BlueprintProject } from '@/components/ui/ProjectBlueprintDrawer';
 import {
-  ContextLyMockup,
-  GetReportMockup,
   CandleLightMockup,
-  HeartOutMockup,
   EleVisualizeMockup,
   PromptBuddyMockup,
   ComputerVisionMockup,
   AnalyticsChartMockup,
-  JarvisMockup,
   HealthBotMockup,
 } from '@/components/ui/ProjectVisualMockups';
 import { ProjectMatrixView, type MatrixProject } from '@/components/ui/ProjectMatrixView';
 
-type ProjectCategory = 'AI/ML' | 'Cloud' | 'Web App' | 'Computer Vision' | 'Data Analysis' | 'Other';
+type ProjectCategory = MatrixProject['category'];
 type ProjectTone = 'emerald' | 'amber' | 'slate';
 
 interface Project {
@@ -48,7 +51,7 @@ interface Project {
   tech: string[];
   category: ProjectCategory;
   focus: string;
-  github: string;
+  github?: string;
   demo?: string;
   demoLabel?: string;
   caseStudy?: string;
@@ -60,6 +63,7 @@ const categoryConfig: Record<ProjectCategory, { icon: LucideIcon; label: string 
   'AI/ML': { icon: Brain, label: 'AI/ML' },
   Cloud: { icon: Cloud, label: 'Cloud' },
   'Web App': { icon: Globe, label: 'Web App' },
+  'Desktop App': { icon: Monitor, label: 'Desktop App' },
   'Computer Vision': { icon: Eye, label: 'Computer Vision' },
   'Data Analysis': { icon: BarChart3, label: 'Data Analysis' },
   Other: { icon: Layers3, label: 'Other' },
@@ -67,61 +71,102 @@ const categoryConfig: Record<ProjectCategory, { icon: LucideIcon; label: string 
 
 const projects: Project[] = [
   {
-    title: 'Context-Ly',
-    description: 'Open-source Context Intelligence Engine and CLI that works as a persistent memory layer for LLM-assisted development.',
-    impact: 'Helps AI tools understand project conventions faster, reducing repeated context setup and prompt token bloat.',
+    title: contextlyShowcase.title,
+    description: 'A local Python CLI that gathers source, tests, and team conventions into review prompts for AI coding assistants.',
+    impact: 'Traces dependencies and uses Git diffs to select relevant code. Each focused prompt comes with a manifest of what was included.',
     soloBuild: 'Solo open-source build',
-    metrics: ['AST parsing', '100% tests', 'PyPI package'],
-    tech: ['Python', 'Typer', 'Rich', 'Pytest', 'PyYAML'],
+    metrics: ['Git-aware context packing', 'Source and test selection', 'PyPI package'],
+    tech: ['Python', 'Typer', 'Tree-sitter', 'Pytest', 'Git'],
     category: 'AI/ML',
     focus: 'Developer Tools',
-    github: 'https://github.com/vutikurishanmukha9/contextly',
-    demo: 'https://pypi.org/project/contextly/',
+    github: contextlyShowcase.github,
+    demo: contextlyShowcase.package,
     demoLabel: 'PyPI Package',
-    caseStudy: '/project/contextly',
+    caseStudy: contextlyShowcase.caseStudy,
     featured: true,
     tone: 'amber',
   },
   {
-    title: 'GetReport',
-    description: 'Full-stack reporting platform that turns raw datasets into PDF reports with high-throughput Polars processing and AI queries.',
-    impact: 'Combines automated upload, dataset ingestion, semantic exploration, and report generation into one unified pipeline.',
+    title: filmShowcase.title,
+    description: 'An offline-first screenwriting app for drafting, revising, and preparing a script for production.',
+    impact: 'Keeps scene notes, draft history, shot lists, and call sheets in one local project. The Windows app autosaves and can recover the previous valid workspace.',
+    soloBuild: 'Early Windows release',
+    metrics: ['Offline workspace', 'Fountain import and export', 'Scene-linked planning'],
+    tech: ['React', 'TypeScript', 'ProseMirror', 'Rust', 'Tauri', 'Vitest'],
+    category: 'Desktop App',
+    focus: 'Screenwriting & production',
+    github: filmShowcase.github,
+    demo: filmShowcase.release,
+    demoLabel: 'Windows release',
+    caseStudy: filmShowcase.caseStudy,
+    tone: 'amber',
+  },
+  {
+    title: 'Windocean Clean',
+    description: 'A native, offline storage analyzer that shows which files and applications occupy space on a drive.',
+    impact: 'Stores scans locally in SQLite and compares matching scans to explain what changed. Application attribution shows the paths behind each estimate.',
+    soloBuild: 'Windows desktop release',
+    metrics: ['Local scan history', 'Application attribution', 'Scan comparison'],
+    tech: ['C#', '.NET', 'WPF', 'Win32', 'SQLite', 'SwiftUI'],
+    category: 'Desktop App',
+    focus: 'Storage analysis',
+    github: 'https://github.com/vutikurishanmukha9/WindOcean',
+    demo: 'https://github.com/vutikurishanmukha9/WindOcean/releases/latest',
+    demoLabel: 'Windows release',
+    tone: 'emerald',
+  },
+  {
+    title: atsShowcase.title,
+    description: 'An applicant tracking system with a public careers portal and a shared workspace for hiring teams.',
+    impact: 'Pairs a keyboard-operable Kanban board with a sortable candidate table. Stage changes record who made them, when, and why.',
+    soloBuild: 'Full-stack web application',
+    metrics: ['7 hiring stages', 'Board and table views', 'Stage audit history'],
+    tech: ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy'],
+    category: 'Web App',
+    focus: 'Hiring operations',
+    github: atsShowcase.github,
+    caseStudy: `/design/${atsShowcase.id}`,
+    tone: 'slate',
+  },
+  {
+    title: getReportShowcase.title,
+    description: 'A workspace for profiling tabular data, reviewing cleaning rules, and exporting an audit report.',
+    impact: 'Pairs Polars data profiling with DuckDB SQL and interactive charts. Users can inspect proposed fixes before applying them.',
     soloBuild: 'Solo full-stack build',
-    metrics: ['PDF reports', 'RAG queries', 'Polars engine'],
-    tech: ['FastAPI', 'React', 'Polars', 'Redis', 'OpenAI', 'Docker'],
+    metrics: ['PDF audit reports', 'DuckDB SQL', 'Polars profiling'],
+    tech: ['FastAPI', 'React', 'Polars', 'DuckDB', 'Apache ECharts'],
     category: 'Web App',
     focus: 'Data Platform',
-    github: 'https://github.com/vutikurishanmukha9/GetReport',
-    demo: 'https://get-report.vercel.app',
+    github: getReportShowcase.github,
+    caseStudy: getReportShowcase.caseStudy,
     featured: true,
     tone: 'emerald',
   },
   {
-    title: 'HeartOut',
-    description: 'Full-stack anonymous social web application designed for vulnerability-safe creative writing, confessions, and community interaction.',
-    impact: 'Production deployment with 541+ automated tests, full CI/CD deployment, and high-concurrency story feed pagination.',
+    title: heartOutShowcase.title,
+    description: 'A storytelling platform for writing anonymously, sharing personal experiences, and reacting to stories.',
+    impact: 'Separates writing, reading, and moderation flows. The React frontend uses a FastAPI backend with PostgreSQL, and the repository publishes CI results.',
     soloBuild: 'Solo full-stack build',
-    metrics: ['541+ automated tests', 'Zero-downtime CI/CD', 'Real-time reactions'],
-    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT Auth', 'Jest'],
+    metrics: ['Anonymous writing', 'Moderation tools', 'Public CI'],
+    tech: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Pytest'],
     category: 'Web App',
     focus: 'Social Web App',
-    github: 'https://github.com/vutikurishanmukha9/heartout',
-    demo: 'https://heartout.vercel.app',
-    caseStudy: '/case-study/unicorn',
+    github: heartOutShowcase.github,
+    demo: heartOutShowcase.demo,
+    caseStudy: heartOutShowcase.caseStudy,
     featured: true,
     tone: 'amber',
   },
   {
     title: 'Candle-Light',
-    description: 'Real-time stock technical analysis platform and trading indicator visualizer that generates actionable candlestick chart patterns.',
-    impact: 'Processes live historical financial time-series data to detect reversal patterns with algorithmic accuracy.',
-    soloBuild: 'Solo frontend & ML build',
-    metrics: ['Sub-15ms rendering', '20+ candlestick patterns', 'Historical backtesting'],
+    description: 'A Streamlit project for exploring stock price history, candlestick patterns, and technical indicators.',
+    impact: 'Combines financial time-series data with indicator charts and historical pattern analysis.',
+    soloBuild: 'Solo analytics build',
+    metrics: ['Candlestick patterns', 'Historical backtesting', 'Indicator visualization'],
     tech: ['Python', 'Streamlit', 'TA-Lib', 'yfinance', 'Plotly', 'Pandas'],
     category: 'AI/ML',
     focus: 'FinTech Analytics',
     github: 'https://github.com/vutikurishanmukha9/Candle-Light',
-    demo: 'https://candle-light.streamlit.app',
     tone: 'emerald',
   },
   {
@@ -129,7 +174,7 @@ const projects: Project[] = [
     description: 'Interactive 3D chemical element orbital visualizer and hand gesture-controlled molecular structure modeler.',
     impact: 'Leverages MediaPipe spatial vision to enable real-time 3D orbital manipulation without tactile hardware.',
     soloBuild: 'Solo research prototype',
-    metrics: ['60 FPS WebGL', 'Sub-10ms gesture response', 'Full periodic table'],
+    metrics: ['3D orbital visualization', 'Gesture controls', 'Periodic table'],
     tech: ['Three.js', 'React', 'MediaPipe', 'WebXR', 'Python'],
     category: 'Computer Vision',
     focus: 'EdTech 3D/AR',
@@ -141,7 +186,7 @@ const projects: Project[] = [
     description: 'Developer productivity tool for organizing, testing, and sharing parameter-injected prompt templates across LLM models.',
     impact: 'Eliminates repetitive prompt engineering workflows with automated variable fill-ins and multi-model diff checking.',
     soloBuild: 'Solo productivity build',
-    metrics: ['Instant offline access', 'JSON/YAML exports', 'Zero latency'],
+    metrics: ['Local access', 'JSON/YAML exports', 'Prompt templates'],
     tech: ['TypeScript', 'React', 'TailwindCSS', 'Local Storage API', 'Vite'],
     category: 'Web App',
     focus: 'AI Developer Tool',
@@ -150,27 +195,26 @@ const projects: Project[] = [
     tone: 'amber',
   },
   {
-    title: 'Jarvis PDF Chatbot',
-    description: 'Document intelligence assistant that chunks, embeds, and executes multi-document question-answering using FAISS vector search.',
-    impact: 'Indexes academic PDFs and technical manuals for semantic citation search with source verification.',
+    title: 'Jarvis',
+    description: 'A personal AI assistant for document research, multi-step tasks, and spreadsheet and report generation.',
+    impact: 'Supports a CLI and local Streamlit dashboard for working with documents, running research, and preparing cited Word briefs.',
     soloBuild: 'Solo AI build',
-    metrics: ['FAISS vector indexing', 'Source page citations', 'Multi-doc support'],
-    tech: ['Python', 'LangChain', 'FAISS', 'OpenAI Embeddings', 'Streamlit'],
+    metrics: ['Cited document briefs', 'Saved tasks', 'CLI and Streamlit'],
+    tech: ['Python', 'LangChain', 'Streamlit', 'Pytest'],
     category: 'AI/ML',
-    focus: 'RAG Search',
-    github: 'https://github.com/vutikurishanmukha9/jarvis-pdf-chatbot',
+    focus: 'Document research',
+    github: 'https://github.com/vutikurishanmukha9/Jarvis',
     tone: 'emerald',
   },
   {
     title: 'AI Health ChatBot',
-    description: 'Conversational healthcare triage assistant designed to interpret symptom descriptions and guide users toward verified specialists.',
-    impact: 'Features fallback validation rules to prevent medical hallucinations and strictly format advisory disclaimers.',
-    soloBuild: 'Solo healthcare AI build',
-    metrics: ['Triaged response speed', 'Structured output validation', 'Clinical categorization'],
+    description: 'An archived conversational interface prototype for collecting health-related questions.',
+    impact: 'Explored structured responses and how to communicate the limits of an AI-generated answer.',
+    soloBuild: 'Archived prototype',
+    metrics: ['Conversational UI', 'Structured responses', 'Response design'],
     tech: ['Python', 'FastAPI', 'React', 'HuggingFace', 'Tailwind CSS'],
     category: 'AI/ML',
     focus: 'Healthcare AI',
-    github: 'https://github.com/vutikurishanmukha9/ai-health-chatbot',
     tone: 'slate',
   },
   {
@@ -178,7 +222,7 @@ const projects: Project[] = [
     description: 'Accessibility-first virtual keyboard interface driven entirely by computer vision fingertip tracking and eye blinks.',
     impact: 'Enables individuals with severe motor disabilities to type and communicate using any basic laptop webcam.',
     soloBuild: 'Solo accessibility build',
-    metrics: ['98% spatial coordinate precision', 'Zero specialized hardware', 'Real-time OpenCV'],
+    metrics: ['Webcam-based input', 'Hand tracking', 'On-screen keyboard'],
     tech: ['Python', 'OpenCV', 'MediaPipe', 'NumPy', 'Tkinter'],
     category: 'Computer Vision',
     focus: 'Assistive Tech',
@@ -187,31 +231,33 @@ const projects: Project[] = [
   },
   {
     title: 'Automated Attendance System',
-    description: 'Facial recognition pipeline for educational institutions that automates student check-ins with anti-spoofing liveness checks.',
-    impact: 'Reduces roll-call time from 10 minutes to sub-second verification while preventing static image proxy fraud.',
+    description: 'A Flask-based attendance automation project built for T-Hub coursework.',
+    impact: 'Organizes attendance workflows into a Python backend and a server-rendered web interface.',
     soloBuild: 'Solo vision build',
-    metrics: ['Sub-second match time', 'Liveness blink detection', 'Excel automated export'],
-    tech: ['Python', 'OpenCV', 'face_recognition', 'SQLite', 'Pandas'],
+    metrics: ['Attendance workflow', 'Python backend', 'Web interface'],
+    tech: ['Python', 'Flask', 'HTML', 'CSS'],
     category: 'Computer Vision',
     focus: 'Biometric Vision',
-    github: 'https://github.com/vutikurishanmukha9/automated-attendance',
+    github: 'https://github.com/vutikurishanmukha9/Thub_Project',
     tone: 'amber',
   },
   {
     title: 'Employee Data Analysis',
-    description: 'Comprehensive workforce analytics suite analyzing attrition risk, salary compression, and performance distributions.',
-    impact: 'Provides HR leadership with statistical regression models identifying turnover drivers with 87% predictive precision.',
-    soloBuild: 'Solo analytics project',
-    metrics: ['87% predictive precision', 'Interactive Power BI dashboards', 'Statistical hypothesis testing'],
-    tech: ['Python', 'Pandas', 'Power BI', 'Scikit-learn', 'Matplotlib'],
+    description: 'An exploratory notebook on employee turnover, tenure, and performance.',
+    impact: 'Compares observed exits across tenure bands, roles, and departments to identify groups worth investigating further.',
+    soloBuild: 'Exploratory data analysis',
+    metrics: ['3,000 employee records', 'Tenure cohorts', 'Department comparisons'],
+    tech: ['Python', 'Pandas', 'NumPy', 'Seaborn', 'Matplotlib'],
     category: 'Data Analysis',
     focus: 'Workforce Analytics',
-    github: 'https://github.com/vutikurishanmukha9/employee-data-analysis',
+    github: 'https://github.com/vutikurishanmukha9/Employee_Data_Analysis',
+    caseStudy: '/case-study/sales-report',
     tone: 'slate',
   },
 ];
 
-const categories: Array<ProjectCategory | 'All'> = ['All', 'AI/ML', 'Cloud', 'Web App', 'Computer Vision', 'Data Analysis'];
+const categories: Array<ProjectCategory | 'All'> = ['All', 'AI/ML', 'Cloud', 'Web App', 'Desktop App', 'Computer Vision', 'Data Analysis'];
+const visibleStandardProjects = 6;
 
 const projectListVariants: Variants = {
   hidden: { opacity: 0 },
@@ -230,22 +276,65 @@ const projectCardVariants: Variants = {
   },
 };
 
+function ProjectWorkflow({ steps }: { steps: readonly { label: string; icon: LucideIcon }[] }) {
+  return (
+    <figure className="work-flow">
+      <ol role="list">
+        {steps.map(({ label, icon: Icon }) => (
+          <li key={label}><Icon size={22} aria-hidden="true" /><span>{label}</span></li>
+        ))}
+      </ol>
+      <figcaption>Workflow diagram</figcaption>
+    </figure>
+  );
+}
+
 const renderProjectMockup = (title: string) => {
   switch (title) {
-    case 'Context-Ly':
-      return <ContextLyMockup />;
-    case 'GetReport':
-      return <GetReportMockup />;
+    case filmShowcase.title:
+      return <img className="work-project-image" {...filmShowcase.cover} width="1440" height="900" loading="lazy" />;
+    case 'Windocean Clean':
+      return <ProjectWorkflow steps={[
+        { label: 'Scan a drive', icon: FolderSearch },
+        { label: 'Group files by app', icon: PieChart },
+        { label: 'Compare scans', icon: History },
+      ]} />;
+    case atsShowcase.title:
+      return <ProjectWorkflow steps={[
+        { label: atsShowcase.flow[0], icon: FileText },
+        { label: atsShowcase.flow[1], icon: Columns3 },
+        { label: atsShowcase.flow[2], icon: History },
+      ]} />;
+    case contextlyShowcase.title:
+      return <ProjectWorkflow steps={[
+        { label: 'Choose a change', icon: FileText },
+        { label: 'Trace dependencies', icon: Network },
+        { label: 'Pack review context', icon: Layers3 },
+      ]} />;
+    case getReportShowcase.title:
+      return <ProjectWorkflow steps={[
+        { label: 'Profile the dataset', icon: FolderSearch },
+        { label: 'Review cleaning rules', icon: Columns3 },
+        { label: 'Export audit reports', icon: FileText },
+      ]} />;
     case 'Candle-Light':
       return <CandleLightMockup />;
-    case 'HeartOut':
-      return <HeartOutMockup />;
+    case heartOutShowcase.title:
+      return <ProjectWorkflow steps={[
+        { label: 'Write a story', icon: FileText },
+        { label: 'Choose how to share', icon: Eye },
+        { label: 'Read and react', icon: Globe },
+      ]} />;
     case 'Ele-Visualize':
       return <EleVisualizeMockup />;
     case 'PromptBuddy':
       return <PromptBuddyMockup />;
-    case 'Jarvis PDF Chatbot':
-      return <JarvisMockup />;
+    case 'Jarvis':
+      return <ProjectWorkflow steps={[
+        { label: 'Collect documents', icon: FolderSearch },
+        { label: 'Research with citations', icon: Brain },
+        { label: 'Prepare a brief', icon: FileText },
+      ]} />;
     case 'AI Health ChatBot':
       return <HealthBotMockup />;
     case 'Touchless Keyboard':
@@ -268,7 +357,7 @@ const ModernProjectCard: React.FC<{
   const primaryTech = project.tech.slice(0, featured ? 6 : 4);
 
   return (
-    <motion.article variants={projectCardVariants} className={cn('work-card', featured && 'work-card-featured')}>
+    <motion.article id={projectCardAnchor(project.title)} variants={projectCardVariants} className={cn('work-card', featured && 'work-card-featured')}>
       <div className="work-card-body">
         <div className="work-card-meta">
           <span><Icon size={15} aria-hidden="true" /> {project.category}</span>
@@ -285,9 +374,11 @@ const ModernProjectCard: React.FC<{
           {project.tech.length > primaryTech.length && <span>+{project.tech.length - primaryTech.length}</span>}
         </div>
         <div className="work-card-actions">
-          <button className="portfolio-text-link" type="button" onClick={() => onInspectBlueprint(project)}>
-            Blueprint <Network size={15} aria-hidden="true" />
-          </button>
+          {blueprintDataMap[project.title] && (
+            <button className="portfolio-text-link" type="button" onClick={() => onInspectBlueprint(project)}>
+              Blueprint <Network size={15} aria-hidden="true" />
+            </button>
+          )}
           {project.caseStudy && (
             <Link className="portfolio-text-link" to={project.caseStudy}>
               Details <ArrowUpRight size={15} aria-hidden="true" />
@@ -298,9 +389,11 @@ const ModernProjectCard: React.FC<{
               {project.demoLabel || 'Demo'} <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           )}
-          <a className="portfolio-text-link" href={project.github} target="_blank" rel="noopener noreferrer">
-            Code <Github size={15} aria-hidden="true" />
-          </a>
+          {project.github && (
+            <a className="portfolio-text-link" href={project.github} target="_blank" rel="noopener noreferrer">
+              Code <Github size={15} aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
 
@@ -314,80 +407,83 @@ const ModernProjectCard: React.FC<{
   );
 };
 
-const blueprintDataMap: Record<string, {
-  architecture: {
-    client: string;
-    gateway: string;
-    backend: string;
-    dataStore: string;
-    throughput: string;
-    latency: string;
-    reliability: string;
-  };
-  designDecisions: string[];
-}> = {
-  'Context-Ly': {
+const blueprintDataMap: Record<string, Pick<BlueprintProject, 'architecture' | 'designDecisions'>> = {
+  [filmShowcase.title]: {
+    architecture: {
+      client: 'React + ProseMirror',
+      gateway: 'Tauri desktop host',
+      backend: 'Rust workspace commands',
+      dataStore: 'Local JSON + backup',
+    },
+    designDecisions: [
+      'Keep drafts and production records on the device so the workspace works offline without an account.',
+      'Keep a previous valid workspace copy to recover from a failed load.',
+      'Support Fountain for screenplay interchange and preserve draft history and production records in project copies.',
+    ],
+  },
+  'Windocean Clean': {
+    architecture: {
+      client: 'WPF desktop UI',
+      gateway: 'Local scan scope',
+      backend: 'Win32 scanner + attribution',
+      dataStore: 'SQLite scan history',
+    },
+    designDecisions: [
+      'Track allocated space on disk and include coverage details for skipped paths.',
+      'Group files by application and expose evidence paths behind the attribution.',
+      'Compare repeated scans of the same scope to surface changes by application, folder, or project.',
+    ],
+  },
+  [atsShowcase.title]: {
+    architecture: {
+      client: 'React + TypeScript',
+      gateway: 'FastAPI REST API',
+      backend: 'Hiring workflow services',
+      dataStore: 'PostgreSQL + SQLAlchemy',
+    },
+    designDecisions: [
+      'Offer a pipeline board for stage movement and a sortable table for reviewing many candidates.',
+      'Apply stage transition rules in the API so both views follow the same workflow.',
+      'Record the actor, previous stage, destination, timestamp, and rationale for stage changes.',
+    ],
+  },
+  [contextlyShowcase.title]: {
     architecture: {
       client: 'Typer CLI + Rich TUI',
-      gateway: 'YAML Config Loader',
-      backend: 'AST Parser + Tree-sitter',
-      dataStore: '.contextly/ File Cache',
-      throughput: '42 modules/s',
-      latency: '0.42ms parse',
-      reliability: '100% test pass',
+      gateway: 'Repository config and Git diff',
+      backend: 'Local analysis and context packing',
+      dataStore: 'Local cache, packs and manifests',
     },
     designDecisions: [
-      'AST-first parsing with Tree-sitter for language-agnostic code understanding.',
-      'File-based caching in .contextly/ to avoid re-parsing unchanged modules.',
-      'Rich TUI for interactive CLI experience with progress indicators.',
+      'Trace dependencies and related tests from a change before generating a review prompt.',
+      'Reuse cached analysis across runs and keep the resulting packs on the local device.',
+      'Write a manifest so reviewers can see what the pack selected and excluded.',
     ],
   },
-  'GetReport': {
+  [getReportShowcase.title]: {
     architecture: {
       client: 'React + Vite SPA',
-      gateway: 'FastAPI Gateway',
-      backend: 'Polars DataFrame Engine',
-      dataStore: 'Redis + SQLite',
-      throughput: '1.2k rows/s',
-      latency: '85ms P99',
-      reliability: '99.9% uptime',
+      gateway: 'FastAPI dataset API',
+      backend: 'Polars + DuckDB',
+      dataStore: 'Workspace datasets and audit artifacts',
     },
     designDecisions: [
-      'Polars over Pandas for 10x faster dataset ingestion on large CSV/Excel files.',
-      'Redis caching layer for repeated RAG queries to reduce OpenAI API costs.',
-      'PDF generation pipeline with async worker queue for non-blocking report builds.',
+      'Use Polars to profile columns and propose cleaning rules in the Issue Ledger.',
+      'Give users a SQL workspace through DuckDB and a chart workspace through Apache ECharts.',
+      'Export the reviewed dataset, PDF audit report, and validation contracts from the same workflow.',
     ],
   },
-  'Candle-Light': {
-    architecture: {
-      client: 'React + TailwindCSS',
-      gateway: 'OAuth 2.0 Gateway',
-      backend: 'ML Pattern Engine',
-      dataStore: 'Real-time Signal Stream',
-      throughput: '500 signals/s',
-      latency: '12ms P99',
-      reliability: '99.5% signal accuracy',
-    },
-    designDecisions: [
-      'Model fallback chain — primary ML model cascades to rule-based heuristics on timeout.',
-      'WebSocket streaming for sub-15ms visual signal delivery to the React frontend.',
-      'OAuth 2.0 session management with secure token rotation.',
-    ],
-  },
-  'HeartOut': {
+  [heartOutShowcase.title]: {
     architecture: {
       client: 'React SPA',
-      gateway: 'Express.js REST API',
-      backend: 'Node.js + JWT Auth',
-      dataStore: 'MongoDB Atlas',
-      throughput: '800 req/s',
-      latency: '22ms P99',
-      reliability: '99.8% uptime',
+      gateway: 'FastAPI REST API',
+      backend: 'Story, account and moderation services',
+      dataStore: 'PostgreSQL + SQLAlchemy',
     },
     designDecisions: [
-      'JWT-based authentication with role-based access control (RBAC) for admin/user separation.',
-      'MongoDB document model designed for scalable story publishing with threaded comments.',
-      'Express middleware chain for input sanitization and rate limiting.',
+      'Separate the controls for writing and sharing stories from reading and discovery.',
+      'Keep account and moderation actions in the backend, alongside the story and interaction models.',
+      'Use automated frontend and backend checks in the repository’s CI workflow.',
     ],
   },
 };
@@ -400,20 +496,8 @@ export const ProjectsSection: React.FC = () => {
   const { selectedSkill, setSelectedSkill } = useSkillFilter();
 
   const handleOpenBlueprint = (p: Project | MatrixProject) => {
-    const projectData = blueprintDataMap[p.title] || {
-      architecture: {
-        client: 'Web Client',
-        gateway: 'API Gateway',
-        backend: 'Application Server',
-        dataStore: 'Database',
-        throughput: 'N/A',
-        latency: 'N/A',
-        reliability: 'N/A',
-      },
-      designDecisions: [
-        'Architecture details for this project are being documented.',
-      ],
-    };
+    const projectData = blueprintDataMap[p.title];
+    if (!projectData) return;
 
     setActiveBlueprintProject({
       title: p.title,
@@ -424,6 +508,7 @@ export const ProjectsSection: React.FC = () => {
       techStack: p.tech,
       githubUrl: p.github,
       demoUrl: p.demo,
+      demoLabel: p.demoLabel,
     });
   };
 
@@ -449,7 +534,7 @@ export const ProjectsSection: React.FC = () => {
             className="portfolio-label portfolio-section-label"
           >
 
-            <span>PRODUCTION CODEBASE</span>
+            <span>SELECTED WORK</span>
           </motion.div>
 
           <motion.h2
@@ -469,7 +554,7 @@ export const ProjectsSection: React.FC = () => {
             transition={{ delay: 0.1 }}
             className="text-muted-foreground mt-4 text-base sm:text-lg leading-relaxed max-w-[62ch]"
           >
-            End-to-end architectures engineered with strict type safety, asynchronous microservices, and production ML pipelines.
+            Desktop apps, developer tools, and data products. Explore the source, releases, and design decisions behind them.
           </motion.p>
         </div>
 
@@ -516,10 +601,10 @@ export const ProjectsSection: React.FC = () => {
                 'min-h-10 px-3 py-1.5 rounded text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer',
                 viewMode === 'bento' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
               )}
-              title="Bento Grid View"
+              title="Project card view"
             >
               <LayoutGrid className="w-3.5 h-3.5" />
-              <span className="text-sm">Bento</span>
+              <span className="text-sm">Cards</span>
             </button>
             <button
               type="button"
@@ -528,10 +613,10 @@ export const ProjectsSection: React.FC = () => {
                 'min-h-10 px-3 py-1.5 rounded text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer',
                 viewMode === 'matrix' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
               )}
-              title="Engineering Matrix Table"
+              title="Project table view"
             >
               <ListFilter className="w-3.5 h-3.5" />
-              <span className="text-sm">Matrix</span>
+              <span className="text-sm">Table</span>
             </button>
           </div>
         </div>
@@ -571,7 +656,7 @@ export const ProjectsSection: React.FC = () => {
 
                 <AnimatePresence mode="popLayout">
                   {(selectedCategory === 'All' && !selectedSkill && !showArchive
-                    ? standardProjects.slice(0, 3)
+                    ? standardProjects.slice(0, visibleStandardProjects)
                     : standardProjects
                   ).map((project) => (
                     <ModernProjectCard
@@ -584,7 +669,7 @@ export const ProjectsSection: React.FC = () => {
               </motion.div>
 
               {/* Project archive disclosure */}
-              {selectedCategory === 'All' && !selectedSkill && standardProjects.length > 3 && (
+              {selectedCategory === 'All' && !selectedSkill && standardProjects.length > visibleStandardProjects && (
                 <div className="pt-2 flex justify-start">
                   <button
                     type="button"
@@ -593,8 +678,8 @@ export const ProjectsSection: React.FC = () => {
                   >
                     <span>
                       {showArchive
-                        ? 'Collapse Project Archive'
-                        : `Show All ${projects.length} Engineering Builds (${standardProjects.length - 3} more)`}
+                        ? 'Show fewer projects'
+                        : `Show ${standardProjects.length - visibleStandardProjects} more projects`}
                     </span>
                     <span className="w-6 h-6 rounded-full bg-muted border border-border/80 flex items-center justify-center transition-transform duration-200 group-hover/btn:scale-105 shrink-0">
                       <ArrowUpRight className={cn("w-3 h-3 text-muted-foreground group-hover/btn:text-foreground transition-transform duration-200", showArchive ? "rotate-[-90deg]" : "rotate-90")} />
@@ -607,6 +692,7 @@ export const ProjectsSection: React.FC = () => {
             <ProjectMatrixView
               projects={filteredProjects}
               onInspectBlueprint={handleOpenBlueprint}
+              hasBlueprint={(title) => Boolean(blueprintDataMap[title])}
             />
           )
         ) : (

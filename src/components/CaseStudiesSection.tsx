@@ -16,6 +16,7 @@ type CaseStudy = {
   title: string;
   subtitle: string;
   focus: string;
+  datasetWindow?: string;
   github: string;
   tech: string[];
   metrics: { label: string; value: string }[];
@@ -33,6 +34,7 @@ const caseStudies: CaseStudy[] = [
     title: 'Global Unicorn Startup Performance Analysis',
     subtitle: 'Power BI deep-dive mapping 1,074 unicorn companies across 6 continents and 16 industries, representing $3,711B in total valuation and $591.8B total funding raised. Uncovered the 2021 explosion (48.4% of all unicorns created in a single year), geographic capital-efficiency gaps, and sector concentration risk in Fintech.',
     focus: 'Business Intelligence / EDA',
+    datasetWindow: '2007–2022 dataset',
     github: 'https://github.com/vutikurishanmukha9/Global-Unicorn-Startup',
     tech: ['Power BI', 'Power Query', 'DAX', 'Star Schema', 'ETL', 'Data Modeling'],
     metrics: [
@@ -55,6 +57,7 @@ const caseStudies: CaseStudy[] = [
     title: 'Adidas US Retail Sales Analysis',
     subtitle: 'Exploratory data analysis solving 15 structured business questions with spike anomaly detection, YoY growth tracking, and operating margin breakdowns.',
     focus: 'Exploratory Data Analysis',
+    datasetWindow: '2020–2021 dataset',
     github: 'https://github.com/vutikurishanmukha9/Adidas_US_Sales',
     tech: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
     metrics: [
@@ -217,11 +220,11 @@ const CaseStudyCard = ({ study }: { study: CaseStudy }) => {
     <article className="study-card" aria-labelledby={`case-overview-${study.id}`}>
       <div className="study-lead">
         <div>
-          <p className="portfolio-label">{study.focus}</p>
+          <p className="portfolio-label">{study.focus}{study.datasetWindow && ` · ${study.datasetWindow}`}</p>
           <h3 id={`case-overview-${study.id}`}>{study.title}</h3>
           <p className="study-summary">{study.subtitle}</p>
           <div className="study-actions">
-            <Link className="portfolio-button portfolio-button-primary" to={`/case-study/${study.id}`}>
+            <Link className="portfolio-button portfolio-button-primary" to={`/case-study/${study.id === 'sales' ? 'sales-report' : study.id}`}>
               View case study <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
             <a className="portfolio-text-link" href={study.github} target="_blank" rel="noopener noreferrer">
@@ -243,10 +246,10 @@ const CaseStudyCard = ({ study }: { study: CaseStudy }) => {
       <div className="study-exploration">
         <div className="study-preview">
           <div className="study-preview-header">
-            <h4>Interactive Metrics</h4>
+            <h4>Dataset preview</h4>
             <div className="study-preview-controls" role="group" aria-label="Metric preview">
               <button type="button" onClick={() => setViewMode('dashboard')} aria-pressed={viewMode === 'dashboard'}>
-                Interactive View
+                Chart
               </button>
               <button type="button" onClick={() => setViewMode('diff')} aria-pressed={viewMode === 'diff'}>
                 <Split size={14} aria-hidden="true" />
@@ -283,7 +286,7 @@ export const CaseStudiesSection = () => (
       <div className="portfolio-section-intro">
         <p className="portfolio-label portfolio-section-label">DEEP DIVE ANALYSIS</p>
         <h2>Engineering Case Studies</h2>
-        <p>Real data transformations, statistical root-cause analyses, and production BI models with verified outcomes.</p>
+        <p>Exploratory analysis and reporting on startup funding, retail sales, and employee retention datasets.</p>
       </div>
       <div className="study-list">
         {caseStudies.map((study) => <CaseStudyCard key={study.id} study={study} />)}

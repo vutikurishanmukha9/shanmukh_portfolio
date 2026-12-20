@@ -65,24 +65,21 @@ export const ContactSection = () => (
     <div className="container contact-spread">
       <div>
         <div className="portfolio-section-intro contact-intro">
-          <p className="portfolio-label portfolio-section-label">Direct Communication</p>
-          <h2>Let's build something enduring.</h2>
-          <p>Open for full-time engineering roles, backend systems architecture, and applied AI/ML pipelines.</p>
+          <h2>Get in touch</h2>
+          <p>Contact me about engineering roles, product design, or technical collaborations.</p>
         </div>
 
         <div className="contact-channels">
           <div className="contact-channels-heading">
-            <h3>Communication Channels</h3>
-            <span>Active &amp; Responding</span>
+            <h3>Contact details</h3>
           </div>
-          <p>Whether you are hiring for a software engineering role, exploring high-throughput data architectures, or discussing compiler-level developer tools, I welcome thoughtful technical conversations.</p>
           {contactInfo.map(contact => <ContactAddress key={contact.label} contact={contact} />)}
 
           <div className="contact-location">
             <MapPin size={19} strokeWidth={1.5} aria-hidden="true" />
             <div>
-              <h4>Location &amp; Availability</h4>
-              <p>Hyderabad, India (IST / UTC+5:30) • Available for hybrid, on-site, or remote engineering teams worldwide.</p>
+              <h4>Location</h4>
+              <p>Hyderabad, India · India Standard Time</p>
             </div>
           </div>
 
@@ -102,7 +99,6 @@ export const ContactSection = () => (
       <div className="contact-letter">
         <div>
           <h3>Send a Message</h3>
-          <p>Direct to Inbox</p>
         </div>
         <ContactForm />
       </div>

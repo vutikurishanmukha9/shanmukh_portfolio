@@ -18,8 +18,7 @@
   font-family: 'Satoshi', 'Geist', 'Segoe UI', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  .ds-surface {
+.dark .ds-surface {
     --ds-bg: #14151c;
     --ds-ink: #f5f4ef;
     --ds-muted: #b4b6c5;
@@ -31,7 +30,6 @@
     --ds-action-hover: #d5dafa;
     --ds-on-action: #182364;
     color-scheme: dark;
-  }
 }
 
 html:has(.design-studio) { scroll-behavior: smooth; }
@@ -56,7 +54,7 @@ body:has(.design-studio) [data-scroll-to-top] { display: none; }
   margin-inline: auto;
 }
 
-.design-studio :is(main, section)[id] { scroll-margin-top: 5.25rem; }
+.design-studio :is(main, section, .ds-project)[id] { scroll-margin-top: 5.25rem; }
 
 .ds-skip {
   position: fixed;
@@ -132,6 +130,8 @@ body:has(.design-studio) [data-scroll-to-top] { display: none; }
 .ds-nav-links { display: flex; gap: clamp(1.25rem, 3vw, 2.7rem); }
 .ds-nav-links a, .ds-portfolio-link { font-size: 0.91rem; }
 .ds-portfolio-link { justify-self: end; }
+.ds-nav-actions { justify-self: end; display: flex; align-items: center; gap: 0.45rem; }
+.ds-nav-actions button { min-width: 2.75rem; min-height: 2.75rem; display: grid; place-items: center; }
 .ds-portfolio-compact { display: none; }
 
 .ds-label {
@@ -697,7 +697,9 @@ body:has(.design-studio) [data-scroll-to-top] { display: none; }
 }
 
 .ds-screen-panel figcaption { margin-top: 0.65rem; color: var(--ds-muted); font-size: 0.87rem; }
+.ds-screen-full img { display: block; width: 100%; height: auto; }
 .ds-case-question { margin-bottom: 1.15rem; border-bottom: 1px solid var(--ds-line); }
+.ds-case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.15rem; }
 
 @media (hover: hover) {
   .ds-project:hover .ds-project-visual img { transform: scale(1.025); }
@@ -714,10 +716,10 @@ body:has(.design-studio) [data-scroll-to-top] { display: none; }
   .ds-nav { grid-template-columns: 1fr auto; gap: 0; padding-top: 0.25rem; }
   .ds-nav-links { grid-row: 2; grid-column: 1 / -1; gap: 1.45rem; border-top: 1px solid var(--ds-line); }
   .ds-nav-links a { min-height: 2.55rem; }
-  .ds-portfolio-link { grid-column: 2; grid-row: 1; }
+  .ds-nav-actions { grid-column: 2; grid-row: 1; }
   .ds-portfolio-full { display: none; }
   .ds-portfolio-compact { display: inline; }
-  .design-studio :is(main, section)[id] { scroll-margin-top: 6rem; }
+  .design-studio :is(main, section, .ds-project)[id] { scroll-margin-top: 6rem; }
   .ds-hero { grid-template-columns: 1fr; gap: 1.75rem; padding-top: 2.1rem; }
   .ds-hero h1 { font-size: clamp(2.65rem, 13vw, 5.15rem); }
   .ds-hero-summary { margin-bottom: 1.25rem; }

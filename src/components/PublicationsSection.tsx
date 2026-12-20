@@ -8,14 +8,12 @@ import { useToast } from '@/hooks/use-toast';
 
 interface Publication {
   title: string;
-  authors: string;
   firstAuthor: string;
   coAuthors: string;
   journal: string;
   year: string;
   type: string;
   conference: string;
-  pages: string;
   doi: string;
   doiUrl: string;
   description: string;
@@ -25,17 +23,15 @@ interface Publication {
 const publications: Publication[] = [
   {
     title: 'Optimizing Energy Efficiency in Smart Buildings Through IOT-Driven Occupancy Sensing',
-    authors: 'Shanmukha Vutikuri (First Author), Rajyalakshmi Uppada, Tejaswini Panse, Dr. S. Saradha Rani, Abhishek Savarapu',
     firstAuthor: 'Shanmukha Vutikuri',
-    coAuthors: 'Rajyalakshmi Uppada, Tejaswini Panse, Dr. S. Saradha Rani, Abhishek Savarapu',
+    coAuthors: 'Rajyalakshmi Uppada, Tejaswini Panse, S. Saradha Rani, Abhisheksavarapu',
     journal: 'IEEE EAIC 2025',
     year: '2025',
     type: 'Conference Proceedings',
     conference: 'NIT Jalandhar, Punjab, India',
-    pages: 'pp. 1–7',
-    doi: '10.1109/eaic66483.2025.11101373',
-    doiUrl: 'https://doi.org/10.1109/eaic66483.2025.11101373',
-    description: 'Investigates autonomous low-power edge sensing architectures using spatial sensor arrays to infer room occupancy patterns, minimizing HVAC and lighting energy waste by up to 34% with zero privacy encroachment.',
+    doi: '10.1109/EAIC66483.2025.11101373',
+    doiUrl: 'https://doi.org/10.1109/EAIC66483.2025.11101373',
+    description: 'Explores how IoT sensors can detect room occupancy and inform lighting and HVAC controls in smart buildings.',
     url: 'https://ieeexplore.ieee.org/document/11101373',
   },
 ];
@@ -53,23 +49,22 @@ export const PublicationsSection = () => {
   async function handleCopyCitation(format: 'BibTeX' | 'APA') {
     const text = format === 'BibTeX'
       ? `@inproceedings{vutikuri2025optimizing,
-  author    = {Vutikuri, Shanmukha and Uppada, Rajyalakshmi and Panse, Tejaswini and Rani, S. Saradha and Savarapu, Abhishek},
-  title     = {Optimizing Energy Efficiency in Smart Buildings Through IOT-Driven Occupancy Sensing},
+  author    = {Vutikuri, Shanmukha and Uppada, Rajyalakshmi and Panse, Tejaswini and Rani, S. Saradha and {Abhisheksavarapu}},
+  title     = {Optimizing Energy Efficiency in Smart Buildings Through {IoT}-Driven Occupancy Sensing},
   booktitle = {2025 International Conference on Electronics, AI and Computing (EAIC)},
-  pages     = {1--7},
   year      = {2025},
   publisher = {IEEE},
-  doi       = {10.1109/eaic66483.2025.11101373},
+  doi       = {10.1109/EAIC66483.2025.11101373},
   url       = {https://ieeexplore.ieee.org/document/11101373}
 }`
-      : `Vutikuri, S., Uppada, R., Panse, T., Rani, S. S., & Savarapu, A. (2025). Optimizing Energy Efficiency in Smart Buildings Through IOT-Driven Occupancy Sensing. In 2025 International Conference on Electronics, AI and Computing (EAIC) (pp. 1–7). IEEE. https://doi.org/10.1109/eaic66483.2025.11101373`;
+      : `Vutikuri, S., Uppada, R., Panse, T., Rani, S. S., & Abhisheksavarapu. (2025). Optimizing energy efficiency in smart buildings through IoT-driven occupancy sensing. In 2025 International Conference on Electronics, AI and Computing (EAIC). IEEE. https://doi.org/10.1109/EAIC66483.2025.11101373`;
 
     try {
       await navigator.clipboard.writeText(text);
       setCopiedFormat(format);
       toast({
         title: `${format} Citation Copied`,
-        description: `Copied official IEEE publication ${format} citation to clipboard.`,
+        description: `Copied the ${format} citation to your clipboard.`,
       });
     } catch {
       toast({ title: 'Citation could not be copied', description: 'Citation details are available through the DOI link.' });
@@ -100,7 +95,6 @@ export const PublicationsSection = () => {
 
                 <dl className="publication-details">
                   <div><dt>Conference</dt><dd>{pub.conference}, {pub.year}</dd></div>
-                  <div><dt>Pages</dt><dd>{pub.pages}</dd></div>
                   <div>
                     <dt>DOI</dt>
                     <dd>

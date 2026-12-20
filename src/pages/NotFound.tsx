@@ -1,15 +1,9 @@
 import { useLocation, Link } from "react-router-dom";
-import { useEffect } from "react";
 import { ArrowLeft, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const NotFound = () => {
   const location = useLocation();
-
-  useEffect(() => {
-    document.title = "Shanmukh Vutikuri - Page Not Found";
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
 
   return (
     <div className="min-h-dvh bg-background flex flex-col justify-between p-6 md:p-12">
@@ -35,13 +29,13 @@ const NotFound = () => {
         </p>
 
         <p className="text-muted-foreground text-sm leading-relaxed mb-8">
-          The editorial index or case study you requested could not be located. If you typed the URL directly, please verify the path spelling or return to the main dashboard.
+          This page may have moved. Return to the portfolio to browse the projects and case studies.
         </p>
 
         <Button size="sm" className="rounded-full h-9 px-6 text-[10px] font-mono uppercase tracking-wider" asChild>
           <Link to="/">
             <ArrowLeft className="h-3.5 w-3.5 mr-2" />
-            Back to Dashboard
+            Back to portfolio
           </Link>
         </Button>
       </main>

@@ -1,5 +1,7 @@
+import { atsShowcase, filmShowcase, getReportShowcase } from '@/lib/projectShowcase';
+
 interface StudioScreen {
-  framing: 'inspector' | 'sanitizer' | 'jam' | 'debate';
+  framing?: 'inspector' | 'sanitizer' | 'jam' | 'debate';
   label: string;
   src: string;
   alt: string;
@@ -14,14 +16,38 @@ export interface StudioCase {
   role: string;
   problem: string;
   decisions: { title: string; detail: string }[];
-  flow: [string, string, string];
+  flow: readonly [string, string, string];
   question: string;
   cover?: { src: string; alt: string };
   screens?: StudioScreen[];
   live?: string;
+  repository?: string;
+  windowsRelease?: string;
 }
 
 export const studioCases: StudioCase[] = [
+  {
+    id: filmShowcase.id,
+    title: filmShowcase.title,
+    area: 'Creative tools',
+    headline: 'Carry a screenplay from the first scene to the shoot.',
+    role: 'Product design · Editor workflows · Desktop development',
+    problem: 'Independent filmmakers often write in one tool and plan the shoot in another. Every revision can make notes, shot lists, and call sheets harder to keep aligned with the script.',
+    decisions: [
+      { title: 'Keep the page central', detail: 'Give the screenplay the center of the editor. Put searchable scenes and scene notes in side panels that can close when the writer needs focus.' },
+      { title: 'Keep saved work recoverable', detail: 'Autosave the project on the device, retain a previous valid workspace, and let writers save named drafts they can compare or restore.' },
+      { title: 'Carry scene context into production', detail: 'Link shots and shoot days to scenes so the call sheet can draw on the same project. The planning view sits alongside the writing workspace.' },
+    ],
+    flow: ['Write a scene', 'Review a draft', 'Prepare a call sheet'],
+    question: 'After a scene is revised, can a filmmaker find its linked shots and update the call sheet without losing their place in the draft?',
+    cover: filmShowcase.cover,
+    screens: [
+      { label: 'Screenplay editor', ...filmShowcase.cover, note: 'The scene list and inspector sit on either side of the formatted page.' },
+      { label: 'Production planner', src: '/ui/projects/afilmby-production.webp', alt: 'A FILM BY production planner showing a call sheet with scene, shot, and cast information', note: 'The call sheet brings together the shoot day, scenes, shots, and cast for export.' },
+    ],
+    repository: filmShowcase.github,
+    windowsRelease: filmShowcase.release,
+  },
   {
     id: 'clean-slate',
     title: 'Clean Slate',
@@ -41,6 +67,22 @@ export const studioCases: StudioCase[] = [
       { framing: 'inspector', label: 'Inspect', src: '/ui/studio/clean-slate-inspect.webp', alt: 'Clean Slate metadata inspector prototype showing detected fields and risk indicators', note: 'The inspector prototype shows flagged fields alongside the underlying metadata.' },
       { framing: 'sanitizer', label: 'Sanitize', src: '/ui/studio/clean-slate-sanitize.webp', alt: 'Clean Slate sanitizer prototype with selected metadata fields and a sanitized copy action', note: 'The sanitizer prototype lets people review their removal choices before exporting.' },
     ],
+  },
+  {
+    id: atsShowcase.id,
+    title: atsShowcase.title,
+    area: 'Enterprise workflow',
+    headline: 'Make it clear where a candidate stands and why.',
+    role: 'Product design · Workflow and interaction design · Full-stack development',
+    problem: 'Hiring teams need to move candidates through a pipeline and explain those decisions later. Candidate lists are useful for comparing details, while a stage board is easier to scan for what needs attention.',
+    decisions: [
+      { title: 'Give the role a clear entry point', detail: 'Tie the public application form to a job requisition so incoming candidates arrive in the right pipeline.' },
+      { title: 'Give the team two ways to review the same pipeline', detail: 'Use a keyboard-operable Kanban board for moving candidates between stages and a sortable table for comparing candidates or selecting several at once.' },
+      { title: 'Keep a history of stage changes', detail: 'Record who moved a candidate, when, and why. Apply the same stage rules in the backend so the workflow behaves consistently across views.' },
+    ],
+    flow: atsShowcase.flow,
+    question: 'Can a recruiter move a candidate with the keyboard, then find the reason for the change from the table view?',
+    repository: atsShowcase.github,
   },
   {
     id: 'ai-royal-rumble',
@@ -66,31 +108,32 @@ export const studioCases: StudioCase[] = [
     id: 'get-report',
     title: 'GetReport',
     area: 'Data product design',
-    headline: 'Show what happened between a spreadsheet and its report.',
+    headline: 'Let people review data fixes before they export an audit.',
     role: 'Product design · Workflow design · Full-stack development',
-    problem: 'A polished PDF can hide problems in the source data. People preparing reports need to know whether a dataset was accepted and what the system checked along the way.',
+    problem: 'Analysts need to understand what changed in a dataset and why. Cleaning data, checking results, and preparing a report across separate tools makes that record harder to follow.',
     decisions: [
-      { title: 'Give processing a visible state', detail: 'Show that a file is being read and checked. A visible processing log gives people somewhere to look if the workflow stalls.' },
-      { title: 'Put checks before conclusions', detail: 'Surface schema and data-quality checks before the report stage so issues can be investigated while the source is still in view.' },
-      { title: 'Treat export as the handoff', detail: 'Keep the generated PDF connected to the dataset workflow so it feels like the output of a review the user can follow.' },
+      { title: 'Lead with a dataset profile', detail: 'Surface column issues and suggested cleanup in the Issue Ledger where the source is still in view.' },
+      { title: 'Make cleaning a review step', detail: 'Let analysts inspect the proposed rules before applying them. SQL and chart views provide ways to check the cleaned data.' },
+      { title: 'Carry the review into the export', detail: 'Offer a PDF audit report and validation contracts alongside the cleaned data so the handoff includes a record of the checks.' },
     ],
-    flow: ['Upload a dataset', 'Review data checks', 'Generate a PDF'],
-    question: 'When a file fails a check, can someone identify the affected input and work out what to fix?',
-    live: 'https://get-report.vercel.app',
+    flow: ['Profile a dataset', 'Review suggested fixes', 'Export the audit'],
+    question: 'Can an analyst explain why a cleaning rule was applied and find that decision in the exported audit?',
+    repository: getReportShowcase.github,
   },
   {
     id: 'problems-ap',
     title: 'Problems@AP',
     area: 'Civic service design',
-    headline: 'Make a local issue visible from report to resolution.',
+    headline: 'Make it easier to report and discover local civic issues.',
     role: 'Product design · Map-based discovery · Reporting flow',
-    problem: 'Residents need a way to find out whether an issue has already been reported and whether anyone is acting on it. A complaint form alone leaves that second question unanswered.',
+    problem: 'Residents need to find issues already reported nearby and submit a new report with enough location context for others to understand it.',
     decisions: [
       { title: 'Start with the place', detail: 'Organize discovery around constituencies and map clusters so people can see nearby reports before creating another.' },
-      { title: 'Keep reporting lightweight', detail: 'Use a short, anonymous submission flow with location and a photo when available.' },
-      { title: 'Make ownership and progress visible', detail: 'Use a public status history to show whether an issue has been acknowledged and where it stands.' },
+      { title: 'Capture evidence during the report', detail: 'Keep reporting account-free and require a fresh, geotagged photo taken with the in-app camera. The workflow excludes gallery uploads.' },
+      { title: 'Make reports discoverable', detail: 'Give submitted reports a reference ID and organize reported issues by district, constituency, and ministry.' },
     ],
-    flow: ['Find an issue on the map', 'Submit a local report', 'Follow its status'],
-    question: 'Can a resident tell whether an issue already exists, then find its latest status without filing a duplicate?',
+    flow: ['Check nearby reports', 'Capture and submit', 'Find reports on the map'],
+    question: 'Can a resident attach location evidence and understand what to do when camera permission is unavailable?',
+    repository: 'https://github.com/vutikurishanmukha9/Problems-AP',
   },
 ];

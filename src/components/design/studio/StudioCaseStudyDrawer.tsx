@@ -55,8 +55,8 @@ export function StudioCaseStudyDrawer({ project }: { project: StudioCase }) {
                 {project.screens.map((screen) => (
                   <Tabs.Content className="ds-screen-panel" key={screen.label} value={screen.label}>
                     <figure>
-                      <div className="ds-screen-crop" data-framing={screen.framing}>
-                        <img src={screen.src} width="1920" height="890" alt={screen.alt} loading="lazy" />
+                      <div className={screen.framing ? 'ds-screen-crop' : 'ds-screen-full'} data-framing={screen.framing}>
+                        <img src={screen.src} width={screen.framing ? 1920 : 1440} height={screen.framing ? 890 : 900} alt={screen.alt} loading="lazy" />
                       </div>
                       <figcaption>{screen.note}</figcaption>
                     </figure>
@@ -69,10 +69,24 @@ export function StudioCaseStudyDrawer({ project }: { project: StudioCase }) {
             <h3>What I’d test next</h3>
             <p>{project.question}</p>
           </section>
-          {project.live && (
-            <a className="ds-button ds-button-primary" href={project.live} target="_blank" rel="noreferrer">
-              Open live product <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
+          {(project.live || project.windowsRelease || project.repository) && (
+            <div className="ds-case-actions">
+              {project.live && (
+                <a className="ds-button ds-button-primary" href={project.live} target="_blank" rel="noreferrer">
+                  Open live product <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              )}
+              {project.windowsRelease && (
+                <a className="ds-button ds-button-primary" href={project.windowsRelease} target="_blank" rel="noreferrer">
+                  Windows release <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              )}
+              {project.repository && (
+                <a className="ds-text-link" href={project.repository} target="_blank" rel="noreferrer">
+                  View source <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              )}
+            </div>
           )}
         </div>
       </Dialog.Content>

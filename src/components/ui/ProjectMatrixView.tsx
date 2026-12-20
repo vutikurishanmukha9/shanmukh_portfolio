@@ -13,6 +13,7 @@ import {
   BarChart3,
   Cloud,
   Layers3,
+  Monitor,
   Activity,
   X,
   FileText,
@@ -24,12 +25,12 @@ import { Link } from 'react-router-dom';
 export interface MatrixProject {
   title: string;
   description: string;
-  category: 'AI/ML' | 'Cloud' | 'Web App' | 'Computer Vision' | 'Data Analysis' | 'Other';
+  category: 'AI/ML' | 'Cloud' | 'Web App' | 'Desktop App' | 'Computer Vision' | 'Data Analysis' | 'Other';
   focus: string;
   soloBuild: string;
   metrics: string[];
   tech: string[];
-  github: string;
+  github?: string;
   demo?: string;
   demoLabel?: string;
   caseStudy?: string;
@@ -39,11 +40,13 @@ export interface MatrixProject {
 interface ProjectMatrixViewProps {
   projects: MatrixProject[];
   onInspectBlueprint: (project: MatrixProject) => void;
+  hasBlueprint: (title: string) => boolean;
 }
 
 const categoryIcons: Record<string, React.ElementType> = {
   'AI/ML': Brain,
   'Web App': Globe,
+  'Desktop App': Monitor,
   'Computer Vision': Eye,
   'Data Analysis': BarChart3,
   'Cloud': Cloud,
@@ -53,6 +56,7 @@ const categoryIcons: Record<string, React.ElementType> = {
 export const ProjectMatrixView: React.FC<ProjectMatrixViewProps> = ({
   projects,
   onInspectBlueprint,
+  hasBlueprint,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedDomain, setSelectedDomain] = useState<string>('All');
@@ -147,7 +151,7 @@ export const ProjectMatrixView: React.FC<ProjectMatrixViewProps> = ({
                 <th scope="col" className="py-3.5 px-4 font-semibold w-[19%]">Project Architecture</th>
                 <th scope="col" className="py-3.5 px-3 font-semibold w-[12%]">Domain</th>
                 <th scope="col" className="py-3.5 px-3 font-semibold w-[17%]">Primary Stack</th>
-                <th scope="col" className="py-3.5 px-3 font-semibold w-[18%]">Core Metric</th>
+                  <th scope="col" className="py-3.5 px-3 font-semibold w-[18%]">Key feature</th>
                 <th scope="col" className="py-3.5 px-3 font-semibold w-[17%]">Verification</th>
                 <th scope="col" className="py-3.5 px-4 font-semibold text-right w-[17%]">Actions</th>
               </tr>
@@ -226,7 +230,7 @@ export const ProjectMatrixView: React.FC<ProjectMatrixViewProps> = ({
                       <td className="py-3 px-4 text-right whitespace-nowrap">
                         <div className="work-matrix-actions flex flex-wrap items-center justify-end gap-1.5">
                           {/* Blueprint Trigger */}
-                          <button
+                          {hasBlueprint(project.title) && <button
                             type="button"
                             onClick={() => onInspectBlueprint(project)}
                             className="h-7 px-2.5 rounded-lg border border-border bg-card hover:bg-muted text-foreground text-xs font-medium inline-flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
@@ -234,7 +238,7 @@ export const ProjectMatrixView: React.FC<ProjectMatrixViewProps> = ({
                           >
                             <Network className="w-3 h-3 text-primary" />
                             <span>Blueprint</span>
-                          </button>
+                          </button>}
 
                           {/* Case Study Details Link */}
                           {project.caseStudy && (
@@ -257,13 +261,13 @@ export const ProjectMatrixView: React.FC<ProjectMatrixViewProps> = ({
                               className="h-7 px-2.5 rounded-lg border border-border bg-card hover:bg-muted text-foreground text-xs font-medium inline-flex items-center gap-1 transition-colors shadow-2xs"
                               title={project.demoLabel || 'Launch Demo'}
                             >
-                              <span>Demo</span>
+                              <span>{project.demoLabel || 'Demo'}</span>
                               <ExternalLink className="w-3 h-3 text-muted-foreground" />
                             </a>
                           )}
 
                           {/* Source Code Link */}
-                          <a
+                          {project.github && <a
                             href={project.github}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -272,7 +276,7 @@ export const ProjectMatrixView: React.FC<ProjectMatrixViewProps> = ({
                             aria-label={`View ${project.title} on GitHub`}
                           >
                             <Github className="w-3.5 h-3.5" />
-                          </a>
+                          </a>}
                         </div>
                       </td>
                     </motion.tr>

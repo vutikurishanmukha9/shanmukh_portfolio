@@ -11,11 +11,9 @@ import { CertificationsSection } from '@/components/CertificationsSection';
 import { PublicationsSection } from '@/components/PublicationsSection';
 import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
-import '@/portfolio.css';
 
 const Index = () => {
   useEffect(() => {
-    document.title = 'Shanmukh Vutikuri - All You Need to Know';
     const target = document.getElementById(window.location.hash.slice(1));
     target?.scrollIntoView({ behavior: 'instant' });
   }, []);

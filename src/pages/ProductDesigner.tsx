@@ -1,9 +1,12 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react';
 import { StudioArchive } from '@/components/design/studio/StudioArchive';
 import { StudioInterfaceLab } from '@/components/design/studio/StudioInterfaceLab';
 import { StudioProjects } from '@/components/design/studio/StudioProjects';
+import { studioCases } from '@/components/design/studio/studioCases';
+import { ThemeToggle } from '@/components/ThemeToggle';
+import NotFound from './NotFound';
 import './product-designer.css';
 
 const designPractice = [
@@ -13,13 +16,9 @@ const designPractice = [
 ];
 
 function ProductDesigner() {
-  useEffect(() => {
-    const previousTitle = document.title;
-    const description = document.querySelector('meta[name="description"]');
-    const previousDescription = description?.getAttribute('content');
-    document.title = 'Design Studio | Shanmukh Vutikuri';
-    description?.setAttribute('content', 'Product design by Shanmukh Vutikuri. Explore case studies in privacy, AI, data, and civic tools, and try a live interface prototype.');
+  const { caseId } = useParams();
 
+  useEffect(() => {
     const anchor = document.getElementById(window.location.hash.slice(1));
     if (anchor && !anchor.classList.contains('ds-archive-panel')) {
       anchor.scrollIntoView({ behavior: 'instant' });
@@ -27,11 +26,9 @@ function ProductDesigner() {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    return () => {
-      document.title = previousTitle;
-      if (description && previousDescription != null) description.setAttribute('content', previousDescription);
-    };
   }, []);
+
+  if (caseId && !studioCases.some(({ id }) => id === caseId)) return <NotFound />;
 
   return (
     <div className="design-studio ds-surface">
@@ -48,10 +45,13 @@ function ProductDesigner() {
             <a href="#studio-archive">Archive</a>
             <a href="#studio-about">About</a>
           </div>
-          <Link to="/#home" className="ds-portfolio-link">
-            <span className="ds-portfolio-full">Developer portfolio</span><span className="ds-portfolio-compact">Portfolio</span>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
+          <div className="ds-nav-actions">
+            <ThemeToggle />
+            <Link to="/#home" className="ds-portfolio-link">
+              <span className="ds-portfolio-full">Developer portfolio</span><span className="ds-portfolio-compact">Portfolio</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </nav>
       </header>
 

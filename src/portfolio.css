@@ -455,7 +455,7 @@ html:has(.portfolio-page) {
 
 .system-pipeline {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border: 1px solid var(--portfolio-line);
   border-radius: 4px;
   background: var(--background);
@@ -753,6 +753,17 @@ html:has(.portfolio-page) {
   background: var(--card);
 }
 
+.work-card[id] { scroll-margin-top: 5.5rem; }
+
+.system-panel-overview h3 {
+  margin-block: 0.45rem 0.65rem;
+  color: var(--foreground);
+  font: 650 clamp(1.6rem, 3.2vw, 2.6rem)/1.05 var(--font-display);
+  letter-spacing: -0.055em;
+}
+
+.system-panel-overview .system-pipeline { align-self: center; }
+
 .work-card-featured {
   grid-column: 1 / -1;
   display: grid;
@@ -878,6 +889,57 @@ html:has(.portfolio-page) {
 
 .work-card-featured .work-card-preview {
   padding: clamp(0.75rem, 4vw, 4rem);
+}
+
+.work-project-image,
+.work-flow {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 5px;
+}
+
+.work-project-image {
+  display: block;
+  height: auto;
+  object-fit: contain;
+  background: #232323;
+}
+
+.work-flow {
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding: 0.85rem 0.55rem 1.75rem;
+  background: var(--card);
+}
+
+.work-flow ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.work-flow li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.45rem;
+  color: var(--foreground);
+  font-size: 0.76rem;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.work-flow li svg { color: var(--primary); }
+
+.work-flow figcaption {
+  position: absolute;
+  inset: auto auto 0.45rem 0.55rem;
+  color: var(--muted-foreground);
+  font: 500 0.64rem/1.4 var(--font-mono);
 }
 
 .work-card-credit {

@@ -125,7 +125,7 @@ export function StudioLab() {
         <h4>Responsive type</h4>
         <p>Change the type size and see how the line wraps.</p>
         <p className="ds-type-sample" style={{ fontSize: typeSize }}>Make it clear.</p>
-        <label className="ds-tool-range">Text size <output>{typeSize}px</output>
+        <label className="ds-tool-range">Text size <span className="ds-range-value" aria-hidden="true">{typeSize}px</span>
           <input type="range" min={24} max={72} value={typeSize} onChange={(event) => setTypeSize(Number(event.target.value))} />
         </label>
       </section>

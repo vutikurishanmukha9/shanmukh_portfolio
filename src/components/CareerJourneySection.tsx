@@ -1,43 +1,6 @@
-import React from 'react';
 import { SectionWrapper } from '@/components/ui/section-wrapper';
 import { BlurFade } from '@/components/magicui/blur-fade';
-
-type Experience = {
-  title: string;
-  company: string;
-  location: string;
-  period: string;
-  description: string;
-  skills: string[];
-  current?: boolean;
-};
-
-const experiences: Experience[] = [
-  {
-    title: 'Data Analytics Intern',
-    company: 'Codegnan IT Solutions',
-    location: 'Hyderabad, India',
-    period: 'June 2025 – Feb 2026',
-    description: 'Executed advanced exploratory data analysis and built business intelligence infrastructure under Sr. Data Science leadership. Designed dynamic Power BI dashboards analyzing 1,074 Global Unicorn startups and engineered multi-region retail sales optimization models.',
-    skills: ['Python', 'MySQL', 'Power BI', 'Statistics', 'EDA', 'Snowflake', 'Data Modeling'],
-  },
-  {
-    title: 'Cloud Computing Engineering Intern',
-    company: 'EXCELr EdTech',
-    location: 'Remote',
-    period: 'Dec 2024 – Apr 2025',
-    description: 'Configured cloud-native deployment logic, orchestrated automated container pipelines using Docker, and managed cloud infrastructure integration with AWS services.',
-    skills: ['AWS', 'Cloud Architecture', 'DevOps', 'Docker', 'Automation'],
-  },
-  {
-    title: 'Cloud Engineering Intern',
-    company: 'Brain O Vision',
-    location: 'Remote',
-    period: 'June 2024 – Aug 2024',
-    description: 'Designed cloud infrastructure topologies, provisioned core AWS compute/storage resources, and automated administrative maintenance tasks via Python scripts.',
-    skills: ['AWS', 'Python', 'Cloud Computing', 'Linux', 'Automation'],
-  },
-];
+import { experiences } from '@/lib/profile';
 
 export const CareerJourneySection = () => {
   return (

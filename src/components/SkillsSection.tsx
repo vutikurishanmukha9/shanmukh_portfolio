@@ -1,6 +1,8 @@
 import type { ElementType } from 'react';
 import { SectionWrapper } from '@/components/ui/section-wrapper';
-import { Cpu, Server, Database, Code2, Check } from 'lucide-react';
+import { ArrowUpRight, Cpu, Server, Database, Code2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { contextlyShowcase, filmShowcase, getReportShowcase, heartOutShowcase } from '@/lib/projectShowcase';
 
 
 interface TechCategory {
@@ -9,36 +11,41 @@ interface TechCategory {
   icon: ElementType;
   primarySkills: string[];
   toolsAndFrameworks: string[];
+  project: { title: string; caseStudy: string };
 }
 
 const techCategories: TechCategory[] = [
   {
-    title: 'Languages & Core Systems',
-    description: 'Object-oriented programming, data structures, and algorithmic foundations.',
+    title: 'Product Design & Frontend',
+    description: 'Designing and building workflows for web and desktop.',
     icon: Code2,
-    primarySkills: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C++'],
-    toolsAndFrameworks: ['System Design', 'Algorithms', 'Data Structures', 'REST APIs', 'AsyncIO'],
+    primarySkills: ['React', 'TypeScript', 'Rust', 'Tauri', 'C#', '.NET', 'WPF'],
+    toolsAndFrameworks: ['Prototyping', 'Responsive layouts', 'Design systems', 'Keyboard interaction'],
+    project: filmShowcase,
   },
   {
-    title: 'AI, RAG & Machine Learning',
-    description: 'Information retrieval, vector search indexing, and neural pipelines.',
+    title: 'Developer Tools & Applied AI',
+    description: 'Source context, document retrieval, and tooling for AI-assisted work.',
     icon: Cpu,
-    primarySkills: ['Hybrid RAG Systems', 'FAISS Vector Index', 'Reciprocal Rank Fusion (RRF)', 'LangChain'],
-    toolsAndFrameworks: ['Scikit-learn', 'PyTorch / NLP', 'Cross-Encoder Re-ranking', 'Prompt Engineering', 'Vector Embeddings'],
+    primarySkills: ['Python', 'LangChain', 'FAISS', 'CLI tools'],
+    toolsAndFrameworks: ['Dependency graphs', 'Context packing', 'Vector search'],
+    project: contextlyShowcase,
   },
   {
-    title: 'Cloud & Distributed Backend',
-    description: 'Scalable cloud infrastructure, asynchronous workers, and containerization.',
+    title: 'Backend & Cloud',
+    description: 'Building APIs, modeling relational data, and deploying applications.',
     icon: Server,
-    primarySkills: ['AWS (Certified Cloud Practitioner)', 'FastAPI', 'Docker', 'PostgreSQL', 'Redis'],
-    toolsAndFrameworks: ['Celery Task Queues', 'AWS S3 & EC2', 'GitHub Actions CI/CD', 'Linux Administration', 'Microservices'],
+    primarySkills: ['FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Docker', 'AWS'],
+    toolsAndFrameworks: ['REST APIs', 'Async database access', 'CI/CD', 'Linux'],
+    project: heartOutShowcase,
   },
   {
     title: 'Data Engineering & Analytics',
-    description: 'High-throughput ETL pipelines, database modeling, and analytical reporting.',
+    description: 'Profiling datasets, handling quality issues, and building reports.',
     icon: Database,
-    primarySkills: ['ETL / ELT Pipelines', 'Data Modeling', 'PySpark', 'Power BI'],
-    toolsAndFrameworks: ['Schema Design (Star/Snowflake)', 'Batch Processing', 'Query Optimization', 'Data Validation', 'DAX'],
+    primarySkills: ['Polars', 'DuckDB', 'Pandas', 'SQL', 'Power BI'],
+    toolsAndFrameworks: ['Data validation', 'ETL', 'Dimensional modeling', 'DAX'],
+    project: getReportShowcase,
   },
 ];
 
@@ -47,12 +54,12 @@ export const SkillsSection = () => (
     <div className="container">
       <div className="portfolio-section-intro">
         <p className="portfolio-label portfolio-section-label">TECHNICAL CAPABILITIES</p>
-        <h2>Architecture &amp; Tech Stack</h2>
-        <p>A disciplined stack designed for high throughput, production reliability, and scalable machine intelligence.</p>
+        <h2>Skills in practice</h2>
+        <p>Tools and methods I use across product design, software engineering, and data projects.</p>
       </div>
 
       <div className="skills-index">
-        {techCategories.map(({ title, description, icon: Icon, primarySkills, toolsAndFrameworks }) => (
+        {techCategories.map(({ title, description, icon: Icon, primarySkills, toolsAndFrameworks, project }) => (
           <article className="skills-index-row" key={title}>
             <div className="skills-domain">
               <Icon size={23} strokeWidth={1.5} aria-hidden="true" />
@@ -68,19 +75,14 @@ export const SkillsSection = () => (
             <div>
               <h4>Tools &amp; Methodologies</h4>
               <ul>{toolsAndFrameworks.map(tool => <li key={tool}>{tool}</li>)}</ul>
+              <Link className="portfolio-text-link mt-3" to={project.caseStudy}>
+                See {project.title} <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
             </div>
           </article>
         ))}
       </div>
 
-      <aside className="skills-commitment">
-        <Check size={20} strokeWidth={1.5} aria-hidden="true" />
-        <div>
-          <h3>Full Codebase Quality Commitment</h3>
-          <p>Every project includes automated CI/CD unit testing, reproducible Docker builds, and documentation.</p>
-        </div>
-        <span>Status: <strong>Production Verified</strong></span>
-      </aside>
     </div>
   </SectionWrapper>
 );

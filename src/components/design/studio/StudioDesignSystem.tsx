@@ -52,10 +52,10 @@ export function StudioDesignSystem() {
       <section className="ds-tool-card">
         <h4>Typography</h4>
         <p className="ds-type-sample" style={{ fontSize: size, fontWeight: weight }}>The next move</p>
-        <label className="ds-tool-range">Size <output>{size}px</output>
+        <label className="ds-tool-range">Size <span className="ds-range-value" aria-hidden="true">{size}px</span>
           <input type="range" min={24} max={72} value={size} onChange={(event) => setSize(Number(event.target.value))} />
         </label>
-        <label className="ds-tool-range">Weight <output>{weight}</output>
+        <label className="ds-tool-range">Weight <span className="ds-range-value" aria-hidden="true">{weight}</span>
           <input type="range" min={400} max={800} step={100} value={weight} onChange={(event) => setWeight(Number(event.target.value))} />
         </label>
       </section>

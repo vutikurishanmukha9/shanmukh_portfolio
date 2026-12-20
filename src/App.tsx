@@ -9,14 +9,17 @@ import { SkillFilterProvider } from "@/context/SkillFilterContext";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import Index from "./pages/Index";
+import { RouteMetadata } from "@/components/RouteMetadata";
+import "@/portfolio.css";
 
+const Index = lazy(() => import("./pages/Index"));
 const ProductDesigner = lazy(() => import("./pages/ProductDesigner"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const CaseStudyUnicorn = lazy(() => import("./pages/CaseStudyUnicorn"));
 const CaseStudyAdidas = lazy(() => import("./pages/CaseStudyAdidas"));
 const CaseStudySalesReport = lazy(() => import("./pages/CaseStudySalesReport"));
 const ProjectContextLy = lazy(() => import("./pages/ProjectContextLy"));
+const ProjectHeartOut = lazy(() => import("./pages/ProjectHeartOut"));
 
 const queryClient = new QueryClient();
 
@@ -46,6 +49,7 @@ const App = () => (
         <SmoothScrollProvider>
           <TooltipProvider>
             <BrowserRouter>
+              <RouteMetadata />
               <ErrorBoundary>
                 <MotionConfig reducedMotion="user">
                   <LayoutWrapper>
@@ -53,12 +57,14 @@ const App = () => (
                       <Routes>
                         <Route path="/" element={<Index />} />
                         <Route path="/design" element={<ProductDesigner />} />
+                        <Route path="/design/:caseId" element={<ProductDesigner />} />
                         <Route path="/product-design" element={<ProductDesigner />} />
                         <Route path="/case-study/unicorn" element={<CaseStudyUnicorn />} />
                         <Route path="/case-study/adidas" element={<CaseStudyAdidas />} />
                         <Route path="/case-study/sales" element={<CaseStudySalesReport />} />
                         <Route path="/case-study/sales-report" element={<CaseStudySalesReport />} />
                         <Route path="/project/contextly" element={<ProjectContextLy />} />
+                        <Route path="/project/heartout" element={<ProjectHeartOut />} />
                         <Route path="*" element={<NotFound />} />
                       </Routes>
                     </Suspense>

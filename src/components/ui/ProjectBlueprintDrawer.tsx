@@ -12,14 +12,15 @@ export interface BlueprintProject {
     gateway: string;
     backend: string;
     dataStore: string;
-    throughput: string;
-    latency: string;
-    reliability: string;
+    throughput?: string;
+    latency?: string;
+    reliability?: string;
   };
   designDecisions: string[];
   techStack: string[];
   githubUrl?: string;
   demoUrl?: string;
+  demoLabel?: string;
 }
 
 interface ProjectBlueprintDrawerProps {
@@ -31,6 +32,12 @@ interface ProjectBlueprintDrawerProps {
 export const ProjectBlueprintDrawer = ({ project, isOpen, onClose }: ProjectBlueprintDrawerProps) => {
   const trigger = useRef<HTMLElement | null>(null);
   if (!project) return null;
+
+  const benchmarks = [
+    { label: 'p99 Latency', value: project.architecture.latency },
+    { label: 'Throughput', value: project.architecture.throughput },
+    { label: 'Reliability SLA', value: project.architecture.reliability },
+  ].filter(({ value }) => value);
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
@@ -84,9 +91,6 @@ export const ProjectBlueprintDrawer = ({ project, isOpen, onClose }: ProjectBlue
                     <Activity className="w-4 h-4 text-primary animate-pulse" />
                     <span>Data Flow Topology</span>
                   </span>
-                  <span className="text-[11px] text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20 font-mono">
-                    Verified
-                  </span>
                 </div>
 
                 <div className="p-4 rounded-xl border border-border bg-muted/30 grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-center">
@@ -116,32 +120,26 @@ export const ProjectBlueprintDrawer = ({ project, isOpen, onClose }: ProjectBlue
                   <div className="p-3 rounded-lg border border-border bg-card flex flex-col items-center justify-between min-h-[90px] shadow-xs">
                     <span className="text-[10px] text-muted-foreground uppercase">04 Persist</span>
                     <span className="text-xs font-semibold text-foreground mt-1 truncate max-w-full">{project.architecture.dataStore}</span>
-                    <span className="text-[10px] text-zinc-600 dark:text-zinc-400">Vector Index</span>
+                    <span className="text-[10px] text-zinc-600 dark:text-zinc-400">Storage</span>
                   </div>
                 </div>
               </div>
 
-              {/* Real SLA & Telemetry Performance Ledger */}
-              <div className="space-y-3">
-                <h4 className="text-xs font-mono font-medium uppercase tracking-wider text-muted-foreground">
-                  Performance & Reliability Benchmarks
-                </h4>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-4 rounded-xl border border-border bg-card text-center font-mono shadow-xs">
-                    <div className="text-xl font-head font-bold text-foreground">{project.architecture.latency}</div>
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-wider mt-1">p99 Latency</div>
-                  </div>
-                  <div className="p-4 rounded-xl border border-border bg-card text-center font-mono shadow-xs">
-                    <div className="text-xl font-head font-bold text-foreground">{project.architecture.throughput}</div>
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-wider mt-1">Throughput</div>
-                  </div>
-                  <div className="p-4 rounded-xl border border-border bg-card text-center font-mono shadow-xs">
-                    <div className="text-xl font-head font-bold text-foreground">{project.architecture.reliability}</div>
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-wider mt-1">Reliability SLA</div>
+              {benchmarks.length > 0 && (
+                <div className="space-y-3">
+                  <h4 className="text-xs font-mono font-medium uppercase tracking-wider text-muted-foreground">
+                    Performance & Reliability Benchmarks
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {benchmarks.map(({ label, value }) => (
+                      <div key={label} className="p-4 rounded-xl border border-border bg-card text-center font-mono shadow-xs">
+                        <div className="text-xl font-head font-bold text-foreground">{value}</div>
+                        <div className="text-[10px] text-muted-foreground uppercase tracking-wider mt-1">{label}</div>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              </div>
+              )}
 
               {/* Core Architectural Trade-offs & Decisions */}
               <div className="space-y-3">
@@ -176,9 +174,6 @@ export const ProjectBlueprintDrawer = ({ project, isOpen, onClose }: ProjectBlue
 
             {/* Drawer Footer Actions */}
             <div className="p-6 border-t border-border bg-muted/30 flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs font-mono text-muted-foreground">
-                Verified Architectural Blueprint
-              </span>
 
               <div className="flex items-center gap-2">
                 {project.githubUrl && (
@@ -192,7 +187,7 @@ export const ProjectBlueprintDrawer = ({ project, isOpen, onClose }: ProjectBlue
                 {project.demoUrl && (
                   <Button size="sm" className="font-mono text-xs h-8 px-3 rounded-lg" asChild>
                     <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                      Live App
+                      {project.demoLabel || 'Live App'}
                       <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
                     </a>
                   </Button>

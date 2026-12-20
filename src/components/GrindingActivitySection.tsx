@@ -5,7 +5,6 @@ import { useTheme } from '@/context/ThemeContext';
 import { Tooltip } from 'react-tooltip';
 import 'react-tooltip/dist/react-tooltip.css';
 import { SectionWrapper } from '@/components/ui/section-wrapper';
-import { NumberTicker } from '@/components/magicui/number-ticker';
 import { BlurFade } from '@/components/magicui/blur-fade';
 
 const GITHUB_USERNAME = 'vutikurishanmukha9';
@@ -26,15 +25,11 @@ export const GrindingActivitySection = () => {
         {/* Section Header */}
         <BlurFade delay={0.05} inView>
           <div className="max-w-2xl mb-8 sm:mb-10">
-            <div className="portfolio-label portfolio-section-label">
-
-              <span>OPEN SOURCE ARCHITECTURE</span>
-            </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground font-display leading-[1.12]">
-              Public Code & Systems Cadence
+              GitHub activity
             </h2>
             <p className="mt-4 text-muted-foreground text-base sm:text-lg leading-[1.7] max-w-[62ch]">
-              Writing production architectures, developer tools, and reproducible benchmarks in public view.
+              Public contributions over the past year.
             </p>
           </div>
         </BlurFade>
@@ -52,50 +47,26 @@ export const GrindingActivitySection = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="text-base font-bold text-foreground">GitHub Contributions</h3>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        Live Feed
-                      </span>
                     </div>
                     <p className="text-xs font-mono text-muted-foreground mt-0.5">@{GITHUB_USERNAME}</p>
                   </div>
                 </div>
 
                 <a
-                  href={`https://github.com/${GITHUB_USERNAME}`}
+                  href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group/btn inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-full border border-border bg-muted/40 hover:bg-muted active:scale-[0.98] text-xs font-medium text-foreground transition-all shadow-2xs self-stretch sm:self-auto justify-center"
                 >
-                  <span>Inspect GitHub Repositories</span>
+                  <span>Browse repositories</span>
                   <span className="w-5 h-5 rounded-full bg-background border border-border/70 flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 shrink-0">
                     <ArrowUpRight className="w-3 h-3 text-muted-foreground group-hover/btn:text-foreground" />
                   </span>
                 </a>
               </div>
 
-              {/* High-Signal Metrics Strip with Magic UI NumberTicker */}
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-3 mb-6">
-                <div className="p-3.5 rounded-xl border border-border/70 bg-muted/20 text-center">
-                  <div className="text-lg sm:text-2xl font-bold font-display text-foreground">
-                    <NumberTicker value={1500} suffix="+" />
-                  </div>
-                  <div className="text-[11px] sm:text-xs font-mono text-muted-foreground mt-1">Public Contributions</div>
-                </div>
-                <div className="p-3.5 rounded-xl border border-border/70 bg-muted/20 text-center">
-                  <div className="text-lg sm:text-2xl font-bold font-display text-foreground">
-                    <NumberTicker value={10} suffix="+" />
-                  </div>
-                  <div className="text-[11px] sm:text-xs font-mono text-muted-foreground mt-1">Open Repositories</div>
-                </div>
-                <div className="p-3.5 rounded-xl border border-border/70 bg-muted/20 text-center">
-                  <div className="text-lg sm:text-2xl font-bold font-display text-primary">Continuous</div>
-                  <div className="text-[11px] sm:text-xs font-mono text-muted-foreground mt-1">Commit Cadence</div>
-                </div>
-              </div>
-              
               {/* Live GitHub Calendar Tracker */}
-              <div className="relative overflow-x-auto pb-2 pt-1 no-scrollbar touch-pan-x">
+              <div className="relative overflow-x-auto pb-2 pt-1 touch-pan-x" role="region" aria-label="Contribution calendar" tabIndex={0}>
                 <div className="min-w-[720px] text-foreground flex justify-center">
                   <GitHubCalendar
                     username={GITHUB_USERNAME}
