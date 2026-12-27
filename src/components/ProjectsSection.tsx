@@ -26,7 +26,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { SectionWrapper } from '@/components/ui/section-wrapper';
 import { cn } from '@/lib/utils';
-import { atsShowcase, contextlyShowcase, filmShowcase, getReportShowcase, heartOutShowcase, projectCardAnchor } from '@/lib/projectShowcase';
+import { atsShowcase, contextlyShowcase, filmShowcase, getReportShowcase, heartOutShowcase, projectCardAnchor, windOceanStoreUrl } from '@/lib/projectShowcase';
 import { useSkillFilter } from '@/context/SkillFilterContext';
 import { ProjectBlueprintDrawer, type BlueprintProject } from '@/components/ui/ProjectBlueprintDrawer';
 import {
@@ -111,7 +111,7 @@ const projects: Project[] = [
     category: 'Desktop App',
     focus: 'Storage analysis',
     github: 'https://github.com/vutikurishanmukha9/WindOcean',
-    demo: 'https://apps.microsoft.com/detail/9PCLKHZ3RQBS',
+    demo: windOceanStoreUrl,
     demoLabel: 'Get on Microsoft Store',
     tone: 'emerald',
   },

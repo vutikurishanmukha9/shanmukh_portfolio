@@ -41,6 +41,8 @@ export const heartOutShowcase = {
   demo: 'https://heart-out.vercel.app',
   caseStudy: '/project/heartout',
 } as const;
+export const windOceanStoreUrl = 'https://apps.microsoft.com/detail/9PCLKHZ3RQBS';
+
 export function projectCardAnchor(title: string) {
   return `project-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}`;
 }

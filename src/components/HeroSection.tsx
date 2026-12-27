@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { contextlyShowcase, getReportShowcase, heartOutShowcase } from '@/lib/projectShowcase';
+import { contextlyShowcase, getReportShowcase, heartOutShowcase, windOceanStoreUrl } from '@/lib/projectShowcase';
 import { resumePath } from '@/lib/profile';
 
 const socials = [
@@ -26,6 +26,12 @@ export function HeroSection() {
             <h1 id="home-heading">Shanmukh <span>Vutikuri</span></h1>
             <p className="hero-role">Software engineer &amp; product designer</p>
             <p className="hero-description">I build desktop apps, developer tools, and data products, from an offline screenplay editor to tools for reviewing code and auditing datasets.</p>
+            <p className="hero-description">
+              I published{' '}
+              <a className="font-semibold text-foreground underline underline-offset-4 hover:text-primary" href={windOceanStoreUrl} target="_blank" rel="noopener noreferrer">
+                WindOcean Clean on the Microsoft Store
+              </a>.
+            </p>
             <div className="hero-actions">
               <a className="portfolio-button portfolio-button-primary" href="#projects">Explore projects <ArrowDown size={17} aria-hidden="true" /></a>
               <a className="portfolio-button" href={resumePath} download>Download résumé <ArrowDown size={17} aria-hidden="true" /></a>
