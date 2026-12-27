@@ -102,17 +102,17 @@ const projects: Project[] = [
     tone: 'amber',
   },
   {
-    title: 'Windocean Clean',
-    description: 'A native, offline storage analyzer that shows which files and applications occupy space on a drive.',
-    impact: 'Stores scans locally in SQLite and compares matching scans to explain what changed. Application attribution shows the paths behind each estimate.',
-    soloBuild: 'Windows desktop release',
+    title: 'WindOcean Clean',
+    description: 'A Windows app that maps disk usage in an interactive treemap. Scan a drive or folder to see which files and apps take up the most space.',
+    impact: 'Compare scans to see which folders grew and trace each app’s storage estimate back to its files. Scan history stays on your PC in SQLite.',
+    soloBuild: 'Published on the Microsoft Store',
     metrics: ['Local scan history', 'Application attribution', 'Scan comparison'],
     tech: ['C#', '.NET', 'WPF', 'Win32', 'SQLite', 'SwiftUI'],
     category: 'Desktop App',
     focus: 'Storage analysis',
     github: 'https://github.com/vutikurishanmukha9/WindOcean',
-    demo: 'https://github.com/vutikurishanmukha9/WindOcean/releases/latest',
-    demoLabel: 'Windows release',
+    demo: 'https://apps.microsoft.com/detail/9PCLKHZ3RQBS',
+    demoLabel: 'Get on Microsoft Store',
     tone: 'emerald',
   },
   {
@@ -293,7 +293,7 @@ const renderProjectMockup = (title: string) => {
   switch (title) {
     case filmShowcase.title:
       return <img className="work-project-image" {...filmShowcase.cover} width="1440" height="900" loading="lazy" />;
-    case 'Windocean Clean':
+    case 'WindOcean Clean':
       return <ProjectWorkflow steps={[
         { label: 'Scan a drive', icon: FolderSearch },
         { label: 'Group files by app', icon: PieChart },
@@ -421,7 +421,7 @@ const blueprintDataMap: Record<string, Pick<BlueprintProject, 'architecture' | '
       'Support Fountain for screenplay interchange and preserve draft history and production records in project copies.',
     ],
   },
-  'Windocean Clean': {
+  'WindOcean Clean': {
     architecture: {
       client: 'WPF desktop UI',
       gateway: 'Local scan scope',
