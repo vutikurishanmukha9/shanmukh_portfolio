@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { contextlyShowcase, getReportShowcase, heartOutShowcase, windOceanStoreUrl } from '@/lib/projectShowcase';
+import { contextlyShowcase, filmShowcase, getReportShowcase, heartOutShowcase, windOceanStoreUrl } from '@/lib/projectShowcase';
 import { resumePath } from '@/lib/profile';
 
 const socials = [
@@ -29,8 +29,11 @@ export function HeroSection() {
             <p className="hero-description">
               I published{' '}
               <a className="font-semibold text-foreground underline underline-offset-4 hover:text-primary" href={windOceanStoreUrl} target="_blank" rel="noopener noreferrer">
-                WindOcean Clean on the Microsoft Store
-              </a>.
+                WindOcean Clean
+              </a>{' and '}
+              <a className="font-semibold text-foreground underline underline-offset-4 hover:text-primary" href={filmShowcase.microsoftStore} target="_blank" rel="noopener noreferrer">
+                {filmShowcase.title}
+              </a>{' on the Microsoft Store.'}
             </p>
             <div className="hero-actions">
               <a className="portfolio-button portfolio-button-primary" href="#projects">Explore projects <ArrowDown size={17} aria-hidden="true" /></a>

@@ -3,7 +3,7 @@ export const filmShowcase = {
   title: 'A FILM BY',
   caseStudy: '/design/a-film-by',
   github: 'https://github.com/vutikurishanmukha9/AFilmBy',
-  release: 'https://github.com/vutikurishanmukha9/AFilmBy/releases/latest',
+  microsoftStore: 'https://apps.microsoft.com/detail/9NV1QKT5GTQK',
   cover: {
     src: '/ui/projects/afilmby-editor.webp',
     alt: 'A FILM BY screenwriting editor with a scene list, formatted screenplay, and scene inspector',

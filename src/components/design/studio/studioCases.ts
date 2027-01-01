@@ -22,7 +22,7 @@ export interface StudioCase {
   screens?: StudioScreen[];
   live?: string;
   repository?: string;
-  windowsRelease?: string;
+  microsoftStore?: string;
 }
 
 export const studioCases: StudioCase[] = [
@@ -46,7 +46,7 @@ export const studioCases: StudioCase[] = [
       { label: 'Production planner', src: '/ui/projects/afilmby-production.webp', alt: 'A FILM BY production planner showing a call sheet with scene, shot, and cast information', note: 'The call sheet brings together the shoot day, scenes, shots, and cast for export.' },
     ],
     repository: filmShowcase.github,
-    windowsRelease: filmShowcase.release,
+    microsoftStore: filmShowcase.microsoftStore,
   },
   {
     id: 'clean-slate',

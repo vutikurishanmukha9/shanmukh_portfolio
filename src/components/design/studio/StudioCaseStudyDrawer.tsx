@@ -69,16 +69,16 @@ export function StudioCaseStudyDrawer({ project }: { project: StudioCase }) {
             <h3>What I’d test next</h3>
             <p>{project.question}</p>
           </section>
-          {(project.live || project.windowsRelease || project.repository) && (
+          {(project.live || project.microsoftStore || project.repository) && (
             <div className="ds-case-actions">
               {project.live && (
                 <a className="ds-button ds-button-primary" href={project.live} target="_blank" rel="noreferrer">
                   Open live product <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               )}
-              {project.windowsRelease && (
-                <a className="ds-button ds-button-primary" href={project.windowsRelease} target="_blank" rel="noreferrer">
-                  Windows release <ArrowUpRight size={17} aria-hidden="true" />
+              {project.microsoftStore && (
+                <a className="ds-button ds-button-primary" href={project.microsoftStore} target="_blank" rel="noreferrer">
+                  Get on Microsoft Store <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               )}
               {project.repository && (
