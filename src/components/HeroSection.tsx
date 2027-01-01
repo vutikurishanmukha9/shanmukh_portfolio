@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { contextlyShowcase, filmShowcase, getReportShowcase, heartOutShowcase, windOceanStoreUrl } from '@/lib/projectShowcase';
 import { resumePath } from '@/lib/profile';
@@ -26,15 +27,20 @@ export function HeroSection() {
             <h1 id="home-heading">Shanmukh <span>Vutikuri</span></h1>
             <p className="hero-role">Software engineer &amp; product designer</p>
             <p className="hero-description">I build desktop apps, developer tools, and data products, from an offline screenplay editor to tools for reviewing code and auditing datasets.</p>
-            <p className="hero-description">
-              I published{' '}
-              <a className="font-semibold text-foreground underline underline-offset-4 hover:text-primary" href={windOceanStoreUrl} target="_blank" rel="noopener noreferrer">
-                WindOcean Clean
-              </a>{' and '}
-              <a className="font-semibold text-foreground underline underline-offset-4 hover:text-primary" href={filmShowcase.microsoftStore} target="_blank" rel="noopener noreferrer">
-                {filmShowcase.title}
-              </a>{' on the Microsoft Store.'}
-            </p>
+            <div className="hero-description">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <Badge>2 apps published</Badge>
+                <span>on the Microsoft Store</span>
+              </div>
+              <p className="mt-1">
+                <a className="font-semibold text-foreground underline underline-offset-4 hover:text-primary" href={windOceanStoreUrl} target="_blank" rel="noopener noreferrer">
+                  WindOcean Clean
+                </a>{' and '}
+                <a className="font-semibold text-foreground underline underline-offset-4 hover:text-primary" href={filmShowcase.microsoftStore} target="_blank" rel="noopener noreferrer">
+                  {filmShowcase.title}
+                </a>
+              </p>
+            </div>
             <div className="hero-actions">
               <a className="portfolio-button portfolio-button-primary" href="#projects">Explore projects <ArrowDown size={17} aria-hidden="true" /></a>
               <a className="portfolio-button" href={resumePath} download>Download résumé <ArrowDown size={17} aria-hidden="true" /></a>
