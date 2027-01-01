@@ -30,7 +30,10 @@ export function HeroSection() {
             <div className="hero-description">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 <Badge>2 apps published</Badge>
-                <span>on the Microsoft Store</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <img className="shrink-0" src="/ui/microsoft-store.png" alt="" width={20} height={20} />
+                  <span>on the Microsoft Store</span>
+                </span>
               </div>
               <p className="mt-1">
                 <a className="font-semibold text-foreground underline underline-offset-4 hover:text-primary" href={windOceanStoreUrl} target="_blank" rel="noopener noreferrer">
